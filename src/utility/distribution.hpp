@@ -405,7 +405,9 @@ namespace gapp::rng
         using result_type = T;
 
         explicit constexpr small_poisson_distribution(double mean) noexcept :
-            mean_(mean), mean_exp_(std::exp(-mean))
+            mean_(mean),
+            mean_exp_(std::exp(-mean)),
+            cdf_max_(1.0 - (3.0 * mean + 3.0) * 0x1p-53)
         {
             GAPP_ASSERT(mean > 0.0);
         }
@@ -416,6 +418,9 @@ namespace gapp::rng
             T k = 0;
             double pdf = mean_exp_;
             double cdf = rng::generate_canonical<double>(gen);
+
+            if (cdf > cdf_max_)
+                cdf = cdf_max_;
 
             while (cdf > pdf)
             {
@@ -436,6 +441,7 @@ namespace gapp::rng
     private:
         double mean_;
         double mean_exp_;
+        double cdf_max_;
     };
 
 
