@@ -221,6 +221,23 @@ TEST_CASE("small_poisson_distribution", "[distribution]")
     }
 }
 
+TEST_CASE("small_poisson_distribution - underflow", "[distribution]")
+{
+    struct dummy_generator
+    {
+        using result_type = uint64_t;
+        static constexpr result_type min() noexcept { return 0; }
+        static constexpr result_type max() noexcept { return uint64_t(-1); }
+        constexpr result_type operator()() const noexcept { return max(); }
+    };
+
+    dummy_generator gen;
+    rng::small_poisson_distribution<int64_t> dist(15.19651);
+
+    const auto val = dist(gen);
+    REQUIRE((54 <= val && val <= 57));
+}
+
 TEST_CASE("symmetric_binomial_distribution", "[distribution]")
 {
     rng::prng.seed(std::random_device{}());
