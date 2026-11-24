@@ -311,3 +311,19 @@ TEST_CASE("binomial_distribution", "[distribution]")
 
     REQUIRE(dist1 != dist2);
 }
+
+TEST_CASE("binomial_distribution - underflow", "[distribution]")
+{
+    struct dummy_generator
+    {
+        using result_type = uint64_t;
+        static constexpr result_type min() noexcept { return 0; }
+        static constexpr result_type max() noexcept { return uint64_t(-1); }
+        constexpr result_type operator()() const noexcept { return max(); }
+    };
+
+    dummy_generator gen;
+    rng::binomial_distribution<int64_t> dist(36, 0.437938);
+
+    REQUIRE(dist(gen) == 36);
+}
