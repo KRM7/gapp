@@ -547,7 +547,7 @@ namespace gapp::rng
             invert_ = n_ * p_ <= 16.0;
             if (invert_)
             {
-                binv_.qn = std::pow(1.0 - p_, n_);
+                binv_.qn = std::exp(n_ * std::log1p(-p_)); // (1.0 - p) ^ n
                 binv_.pdq = p_ / (1.0 - p_);
                 binv_.pdqn = binv_.pdq * (n_ + 1.0);
                 return;
@@ -579,7 +579,7 @@ namespace gapp::rng
                 double pdf = binv_.qn;
                 double cdf = rng::generate_canonical<double>(gen);
 
-                while (cdf > pdf)
+                while (cdf > pdf && k < n_)
                 {
                     cdf = cdf - pdf;
                     pdf = pdf * (binv_.pdqn / ++k - binv_.pdq);
@@ -690,7 +690,7 @@ namespace gapp::rng
             if (k < 10) return log_factorial_table[k];
 
             constexpr double log_sqrt_2pi = 0.9189385332046727;
-            
+
             const double k1 = k + 1.0;
             const double k1_inv = 1.0 / (k + 1.0);
             const double k1_inv_sq = k1_inv * k1_inv;
