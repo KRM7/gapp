@@ -332,6 +332,15 @@ TEST_CASE("binomial_distribution", "[distribution]")
     }
 
     REQUIRE(dist1 != dist2);
+
+
+    rng::binomial_distribution<int64_t> dist3(100, 0.85);
+
+    REQUIRE(dist3.min() == 0);
+    REQUIRE(dist3.max() == 100);
+
+    REQUIRE(dist3.n() == 100);
+    REQUIRE(dist3.p() == 0.85);
 }
 
 TEST_CASE("binomial_distribution - underflow", "[distribution]")
