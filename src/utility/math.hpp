@@ -4,8 +4,8 @@
 #define GAPP_UTILITY_MATH_HPP
 
 #include "bounded_value.hpp"
+#include "type_traits.hpp"
 #include "utility.hpp"
-#include <vector>
 #include <span>
 #include <compare>
 #include <concepts>
@@ -27,6 +27,12 @@ namespace gapp::math
 
     template<typename T>
     inline constexpr T large = std::numeric_limits<T>::max();
+
+    template<typename T>
+    inline constexpr T tiny = std::numeric_limits<T>::denorm_min();
+
+    template<typename T>
+    inline constexpr T fnan = std::numeric_limits<T>::quiet_NaN();
 
 
     /**
@@ -174,7 +180,9 @@ namespace gapp::math
 
 /* IMPLEMENTATION */
 
+#include "bit.hpp"
 #include <algorithm>
+#include <bit>
 #include <cmath>
 
 namespace gapp::math
@@ -252,5 +260,29 @@ namespace gapp::math
     }
 
 } // namespace gapp::math
+
+namespace gapp::detail
+{
+    /* Returns the previous representable floating point value not lower than lbound. */
+    template<std::floating_point T>
+    constexpr T nextdownward(T value, T lbound) noexcept
+    {
+        static_assert(sizeof(T) <= 8);
+        static_assert(std::numeric_limits<T>::is_iec559);
+
+        GAPP_ASSERT(lbound <= value);
+        GAPP_ASSERT(!(value == lbound && std::bit_cast<bits_t<T>>(value) > std::bit_cast<bits_t<T>>(lbound)));
+
+        if (lbound == value) return lbound;
+
+        const bits_t<T> bits = std::bit_cast<bits_t<T>>(value);
+        const bits_t<T> sign = std::make_signed_t<bits_t<T>>(bits) <= 0;
+        const bits_t<T> step = 2 * sign - 1;
+        const bits_t<T> prev = (bits + step) | (sign << (detail::bitsizeof<bits_t<T>> - 1));
+
+        return std::bit_cast<T>(prev);
+    }
+
+} // namespace gapp::detail
 
 #endif // !GAPP_UTILITY_MATH_HPP

@@ -7,8 +7,8 @@
 #include <tuple>
 #include <array>
 #include <bit>
-#include <optional>
 #include <iterator>
+#include <cstdint>
 #include <cstddef>
 
 namespace gapp::detail
@@ -166,7 +166,7 @@ namespace gapp::detail
         std::conjunction<std::is_base_of<std::remove_cv_t<Base>, std::remove_cv_t<Derived>>,
                          std::negation<std::is_same<std::remove_cv_t<Base>, std::remove_cv_t<Derived>>>>
     {};
-    
+
     template<typename Base, typename Derived>
     inline constexpr bool is_proper_base_of_v = is_proper_base_of<Base, Derived>::value;
 
@@ -274,6 +274,19 @@ namespace gapp::detail
 
     template<typename T>
     using promoted_t = typename promoted<T>::type;
+
+
+
+    template<typename T, std::size_t Size = sizeof(T)>
+    struct bits {};
+
+    template<typename T> struct bits<T, 1> : std::type_identity<std::uint8_t> {};
+    template<typename T> struct bits<T, 2> : std::type_identity<std::uint16_t> {};
+    template<typename T> struct bits<T, 4> : std::type_identity<std::uint32_t> {};
+    template<typename T> struct bits<T, 8> : std::type_identity<std::uint64_t> {};
+
+    template<typename T>
+    using bits_t = typename bits<T>::type;
 
 
 

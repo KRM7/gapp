@@ -1,14 +1,16 @@
 /* Copyright (c) 2022 Krisztián Rugási. Subject to the MIT License. */
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/catch_template_test_macros.hpp>
 #include <catch2/catch_approx.hpp>
 #include <catch2/matchers/catch_matchers_vector.hpp>
 #include <catch2/generators/catch_generators.hpp>
 #include "utility/math.hpp"
 #include <vector>
 #include <limits>
-#include <numbers>
 #include <utility>
+#include <cmath>
+#include <bit>
 
 using namespace gapp::math;
 using namespace Catch;
@@ -387,4 +389,52 @@ TEST_CASE("integral_sin_pow", "[math]")
         REQUIRE(integralSinPow(12, 0.0) == Approx(0.0).margin(0.01));
         REQUIRE(integralSinPow(12, 3.1) == Approx(0.71).margin(0.01));
     }
+}
+
+TEMPLATE_TEST_CASE("nextdownward", "[math]", float, double)
+{
+    using T = TestType;
+    using gapp::detail::nextdownward;
+
+    constexpr auto bits = [](T value) { return std::bit_cast<gapp::detail::bits_t<T>>(value); };
+
+    STATIC_REQUIRE(nextdownward(-inf<T>, -inf<T>) == -inf<T>);
+
+    STATIC_REQUIRE(nextdownward(inf<T>, inf<T>) == inf<T>);
+    STATIC_REQUIRE(nextdownward(inf<T>, T(0.0)) == large<T>);
+    STATIC_REQUIRE(nextdownward(inf<T>, -inf<T>) == large<T>);
+
+    STATIC_REQUIRE(nextdownward(-large<T>, -large<T>) == -large<T>);
+    STATIC_REQUIRE(nextdownward(-large<T>, -inf<T>) == -inf<T>);
+
+    STATIC_REQUIRE(bits(nextdownward(T(0.0), T(0.0))) == bits(0.0));
+    STATIC_REQUIRE(bits(nextdownward(T(0.0), T(-0.0))) == bits(-0.0));
+    STATIC_REQUIRE(nextdownward(T(0.0), -inf<T>) == -tiny<T>);
+    STATIC_REQUIRE(nextdownward(T(0.0), -tiny<T>) == -tiny<T>);
+
+    STATIC_REQUIRE(bits(nextdownward(T(-0.0), T(-0.0))) == bits(-0.0));
+    STATIC_REQUIRE(nextdownward(T(-0.0), -inf<T>) == -tiny<T>);
+    STATIC_REQUIRE(nextdownward(T(-0.0), -large<T>) == -tiny<T>);
+    STATIC_REQUIRE(nextdownward(T(-0.0), -tiny<T>) == -tiny<T>);
+
+    STATIC_REQUIRE(bits(nextdownward(tiny<T>, T(0.0))) == bits(0.0));
+    STATIC_REQUIRE(bits(nextdownward(tiny<T>, -inf<T>)) == bits(0.0));
+
+    STATIC_REQUIRE(nextdownward(-tiny<T>, -inf<T>) == -2 * tiny<T>);
+    STATIC_REQUIRE(nextdownward(-tiny<T>, -small<T>) == -2 * tiny<T>);
+
+    STATIC_REQUIRE(nextdownward(small<T>, T(0)) == small<T> - tiny<T>);
+    STATIC_REQUIRE(nextdownward(small<T>, -inf<T>) == small<T> - tiny<T>);
+
+    STATIC_REQUIRE(nextdownward(-small<T>, -inf<T>) == -small<T> - tiny<T>);
+    STATIC_REQUIRE(nextdownward(-small<T>, -large<T>) == -small<T> - tiny<T>);
+
+    STATIC_REQUIRE(nextdownward(small<T> - tiny<T>, T(0.0)) == small<T> - 2 * tiny<T>);
+    STATIC_REQUIRE(nextdownward(small<T> - tiny<T>, -inf<T>) == small<T> - 2 * tiny<T>);
+
+    STATIC_REQUIRE(nextdownward(-small<T> + tiny<T>, -inf<T>) == -small<T>);
+    STATIC_REQUIRE(nextdownward(-small<T> + tiny<T>, -large<T>) == -small<T>);
+
+    STATIC_REQUIRE(nextdownward(T(1.0), T(0.0)) == T(1.0) - eps<T> / 2);
+    STATIC_REQUIRE(nextdownward(T(-1.0), -inf<T>) == T(-1.0) - eps<T>);
 }
