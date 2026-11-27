@@ -6,6 +6,7 @@
 #include <list>
 #include <array>
 #include <utility>
+#include <cstdint>
 
 using namespace gapp::detail;
 
@@ -164,6 +165,17 @@ TEST_CASE("copy_cv_t", "[type_traits]")
     STATIC_REQUIRE(std::is_same_v<copy_cv_t<volatile int, const double>, const volatile double>);
     STATIC_REQUIRE(std::is_same_v<copy_cv_t<const int, const double>, const double>);
     STATIC_REQUIRE(std::is_same_v<copy_cv_t<const volatile int, const volatile double>, const volatile double>);
+}
+
+TEST_CASE("equivalent_integer", "[type_traits]")
+{
+    STATIC_REQUIRE(std::is_same_v<bits_t<float>, std::uint32_t>);
+    STATIC_REQUIRE(std::is_same_v<bits_t<double>, std::uint64_t>);
+
+    STATIC_REQUIRE(std::is_same_v<bits_t<char>, std::uint8_t>);
+    STATIC_REQUIRE(std::is_same_v<bits_t<std::int64_t>, std::uint64_t>);
+
+    STATIC_REQUIRE(std::is_same_v<bits_t<std::array<char, 2>>, std::uint16_t>);
 }
 
 TEST_CASE("is_bitwise_convertible", "[type_traits]")

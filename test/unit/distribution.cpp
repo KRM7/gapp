@@ -174,6 +174,28 @@ TEST_CASE("uniform_real_distribution", "[distribution]")
     }
 
     REQUIRE(dist1 != dist2);
+
+    REQUIRE(rng::uniform_real_distribution<float>{} == rng::uniform_real_distribution<float>(0.0, 1.0));
+    REQUIRE(rng::uniform_real_distribution<double>{} == rng::uniform_real_distribution<double>(0.0, 1.0));
+}
+
+TEST_CASE("uniform_real_distribution - rounding", "[distribution]")
+{
+    struct dummy_generator
+    {
+        using result_type = uint64_t;
+        static constexpr result_type min() noexcept { return 0; }
+        static constexpr result_type max() noexcept { return uint64_t(-1); }
+        constexpr result_type operator()() const noexcept { return max(); }
+    };
+
+    dummy_generator gen;
+
+    rng::uniform_real_distribution<double> dist1(1.3969429740419326, 2.7046243662747216);
+    REQUIRE(dist1(gen) < 2.7046243662747216);
+
+    rng::uniform_real_distribution<float> dist2(0.1f, 0.3f);
+    REQUIRE(dist2(gen) < 0.3f);
 }
 
 TEST_CASE("exponential_distribution", "[distribution]")

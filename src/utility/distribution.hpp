@@ -152,9 +152,10 @@ namespace gapp::rng
         constexpr uniform_real_distribution() noexcept = default;
 
         constexpr uniform_real_distribution(T low, T high) noexcept :
-            min_(low), range_(high - low)
+            min_(low), max_(high), range_(detail::nextdownward(high, low) - low)
         {
             GAPP_ASSERT(low <= high);
+            GAPP_ASSERT(high <= std::numeric_limits<T>::max());
             GAPP_ASSERT(range_ <= std::numeric_limits<T>::max());
         }
 
@@ -167,13 +168,14 @@ namespace gapp::rng
         constexpr void reset() noexcept {}
 
         constexpr result_type min() const noexcept { return min_; }
-        constexpr result_type max() const noexcept { return range_ + min_; }
+        constexpr result_type max() const noexcept { return max_; }
 
         friend constexpr bool operator==(const uniform_real_distribution&, const uniform_real_distribution&) = default;
 
     private:
         T min_ = 0.0;
-        T range_ = 1.0;
+        T max_ = 1.0;
+        T range_ = 1.0 - math::eps<T> / 2;
     };
 
 
