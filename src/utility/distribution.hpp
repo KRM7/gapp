@@ -629,7 +629,7 @@ namespace gapp::rng
         constexpr void reset() noexcept {}
 
         constexpr result_type n() const noexcept { return n_; }
-        constexpr double p() const noexcept { return p_; }
+        constexpr double p() const noexcept { return mirror_ ? 1.0 - p_ : p_; }
 
         constexpr result_type min() const noexcept { return 0; }
         constexpr result_type max() const noexcept { return n_; }
