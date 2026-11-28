@@ -72,11 +72,15 @@ namespace gapp::detail
 
         concurrent_queue& operator=(concurrent_queue&& other) noexcept
         {
+            if (std::addressof(other) == this) return *this;
+
             std::scoped_lock lock{ queue_lock_, other.queue_lock_ };
             queue_ = std::move(other.queue_);
             is_closed_ = other.is_closed_;
             other.is_closed_ = true;
             other.queue_cv_.notify_all();
+
+            return *this;
         }
 
     private:
