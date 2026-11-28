@@ -5,10 +5,9 @@
 
 #include "small_vector.hpp"
 #include "type_traits.hpp"
+#include "distribution.hpp"
 #include "utility.hpp"
-#include <vector>
 #include <span>
-#include <tuple>
 #include <optional>
 #include <algorithm>
 #include <ranges>
@@ -338,11 +337,20 @@ namespace gapp::detail
         for (; first != middle; ++first)
         {
             const auto max_offset = std::distance(first, last) - 1;
-            const auto offset = std::uniform_int_distribution{ 0_pd, max_offset }(gen);
+            const auto offset = rng::uniform_int_distribution{ 0_pd, max_offset }(gen);
             const auto new_pos = std::next(first, offset);
 
             std::iter_swap(first, new_pos);
         }
+    }
+
+    template<std::random_access_iterator Iter, typename URBG>
+    requires std::uniform_random_bit_generator<std::remove_cvref_t<URBG>>
+    constexpr void shuffle(Iter first, Iter last, URBG&& gen)
+    {
+        if (first == last) return;
+
+        partial_shuffle(first, std::prev(last), last, std::forward<URBG>(gen));
     }
 
     template<std::input_iterator Iter, typename T>

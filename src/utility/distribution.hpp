@@ -104,7 +104,7 @@ namespace gapp::rng
             partitions_ = uint64_t(-1) / range_;
             threshold_ = partitions_ * range_;
         }
-        
+
         template<rng::prng64 G>
         constexpr result_type operator()(G& gen) noexcept(std::is_nothrow_invocable_v<G>)
         {

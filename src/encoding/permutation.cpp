@@ -3,7 +3,7 @@
 #include "permutation.hpp"
 #include "../core/candidate.hpp"
 #include "../utility/rng.hpp"
-#include <algorithm>
+#include "../utility/algorithm.hpp"
 #include <numeric>
 
 namespace gapp
@@ -12,7 +12,7 @@ namespace gapp
     {
         Chromosome<PermutationGene> chrom(chrom_len);
         std::iota(chrom.begin(), chrom.end(), PermutationGene{ 0 });
-        std::shuffle(chrom.begin(), chrom.end(), rng::prng);
+        detail::shuffle(chrom.begin(), chrom.end(), rng::prng.generator());
 
         return chrom;
     }

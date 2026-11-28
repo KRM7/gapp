@@ -4,7 +4,6 @@
 #define GAPP_UTILITY_RNG_HPP
 
 #include "algorithm.hpp"
-#include "functional.hpp"
 #include "thread_pool.hpp"
 #include "distribution.hpp"
 #include "small_vector.hpp"
@@ -15,20 +14,15 @@
 #include "utility.hpp"
 #include <algorithm>
 #include <functional>
-#include <numeric>
 #include <iterator>
 #include <ranges>
 #include <array>
 #include <vector>
-#include <span>
 #include <unordered_set>
 #include <concepts>
 #include <bit>
-#include <random>
 #include <limits>
-#include <memory>
 #include <mutex>
-#include <utility>
 #include <cmath>
 #include <cstdint>
 #include <cstddef>
@@ -290,7 +284,7 @@ namespace gapp::rng
         /** @returns The largest possible value that can be generated. */
         static constexpr result_type max() noexcept { return Xoroshiro128p::max(); }
 
-        GAPP_API static auto& generator() noexcept { return generator_; }
+        GAPP_API static auto& generator() noexcept { return generator_.instance; }
 
     private:
         struct RegisteredGenerator
