@@ -424,7 +424,11 @@ namespace gapp
     {
         if (!fitness_function_) return 0;
 
-        return chrom_lens()[index_of_gene(detail::type_id<GeneType>())];
+        const size_t idx = index_of_gene(detail::type_id<GeneType>());
+        if (idx == size_t(-1))
+            return 0;
+
+        return chrom_lens()[idx];
     }
 
     template<typename GeneType>

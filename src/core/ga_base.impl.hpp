@@ -99,11 +99,11 @@ namespace gapp
            std::make_unique<StoppingType>(std::move(stop_condition)))
     {}
 
-    
+
     template<typename T>
     size_t GA<T>::index_of_gene(size_t type_id) const noexcept
     {
-        return component_genes_t<T>::index_of_id(type_id).value_or(0);
+        return component_genes_t<T>::index_of_id(type_id).value_or(-1);
     }
 
     template<typename T>
@@ -119,7 +119,7 @@ namespace gapp
     {
         return std::tuple{ boundsToUniformBoundsVector(fitness_function, std::get<Bounds<Us>>(bounds))... };
     }
-    
+
     template<typename T>
     inline const FitnessFunctionBase<T>* GA<T>::fitness_function() const& noexcept
     {
