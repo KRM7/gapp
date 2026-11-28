@@ -93,21 +93,28 @@ namespace gapp::algorithm
         auto pareto_fronts = nonDominatedSort(fitness_matrix);
         auto partial_front = pareto_fronts.partialFront(popsize);
 
-        if (!partial_front.empty()) { dists_ = crowdingDistances(fitness_matrix, { partial_front }); }
-        std::sort(partial_front.begin(), partial_front.end(), [this](const FrontElement& lhs, const FrontElement& rhs)
+        if (!partial_front.empty())
         {
-            return dists_[lhs.idx] > dists_[rhs.idx]; // descending
-        });
+            const auto dists = crowdingDistances(fitness_matrix, { partial_front });
 
-        pareto_fronts.resize(popsize);
-        dists_ = crowdingDistances(fitness_matrix, pareto_fronts.fronts());
+            std::sort(partial_front.begin(), partial_front.end(),
+            [&](const FrontElement& lhs, const FrontElement& rhs)
+            {
+                return dists[lhs.idx] > dists[rhs.idx]; // descending
+            });
+        }
+
         dists_.resize(popsize);
+        pareto_fronts.resize(popsize);
+
+        const auto dists = crowdingDistances(fitness_matrix, pareto_fronts.fronts());
 
         small_vector<size_t> new_pop(popsize);
         for (size_t i = 0; i < popsize; i++)
         {
             new_pop[i] = pareto_fronts[i].idx;
             ranks_[i]  = pareto_fronts[i].rank;
+            dists_[i]  = dists[pareto_fronts[i].idx];
         }
 
         return new_pop;
