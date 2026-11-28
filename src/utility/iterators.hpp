@@ -127,14 +127,14 @@ namespace gapp::detail
 
         constexpr decltype(auto) at(size_t idx) //requires(std::random_access_iterator<detail::iterator_t<Derived>>)
         {
-            if (idx >= size()) throw std::out_of_range{ "Index out of bounds." };
+            if (idx >= size()) GAPP_THROW(std::out_of_range, "Index out of bounds.");
 
             return *std::next(derived().begin(), idx);
         }
 
         constexpr decltype(auto) at(size_t idx) const //requires(std::random_access_iterator<detail::iterator_t<Derived>>)
         {
-            if (idx >= size()) throw std::out_of_range{ "Index out of bounds." };
+            if (idx >= size()) GAPP_THROW(std::out_of_range, "Index out of bounds.");
 
             return *std::next(derived().begin(), idx);
         }
