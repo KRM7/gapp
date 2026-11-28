@@ -2,6 +2,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 #include "gapp.hpp"
+#include "test_utils.hpp"
 
 using namespace gapp;
 
@@ -86,4 +87,19 @@ TEST_CASE("ga_info_mixed", "[ga_base]")
     REQUIRE(ga_info.chrom_len<RealGene>() == 3);
     REQUIRE(ga_info.chrom_len<BinaryGene>() == 4);
     REQUIRE(ga_info.chrom_len<IntegerGene>() == 0);
+}
+
+TEST_CASE("ga_cache_dynamic_fitness", "[ga_base]")
+{
+    using enum FitnessFunctionInfo::Type;
+
+    RCGA ga(10);
+
+    ga.solve(DummyFitnessFunction<RealGene>(3, 1, Dynamic), Bounds<RealGene>{ 0.0, 1.0 }, 5);
+    const size_t uncached_evals = ga.num_fitness_evals();
+
+    ga.cache_size(10);
+    ga.solve(DummyFitnessFunction<RealGene>(3, 1, Dynamic), Bounds<RealGene>{ 0.0, 1.0 }, 5);
+
+    REQUIRE(ga.num_fitness_evals() == uncached_evals);
 }

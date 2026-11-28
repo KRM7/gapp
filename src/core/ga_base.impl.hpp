@@ -629,11 +629,9 @@ namespace gapp
          * been evaluted sometime earlier (in an earlier generation), there
          * is no point doing it again. */
         if (!fitness_function_->is_dynamic() && candidate.is_evaluated()) return;
-        
-        if (cached_generations_)
-        {
-            GAPP_ASSERT(!fitness_function_->is_dynamic());
 
+        if (!fitness_function_->is_dynamic() && cached_generations_)
+        {
             if (const FitnessVector* fitness = fitness_cache_.get(candidate))
             {
                 candidate.fitness = *fitness;
