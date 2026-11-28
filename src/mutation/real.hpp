@@ -63,7 +63,7 @@ namespace gapp::mutation::real
         constexpr explicit NonUniform(Probability pm, NonNegative<GeneType> beta = 2.0) noexcept :
             Mutation(pm), beta_(beta)
         {}
-        
+
         /**
         * Set the beta parameter of the mutation.
         * 
