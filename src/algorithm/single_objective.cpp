@@ -30,7 +30,7 @@ namespace gapp::algorithm
 
     void SingleObjective::selection_method(std::unique_ptr<selection::Selection> selection)
     {
-        GAPP_ASSERT(selection_, "The selection method can't be a nullptr.");
+        GAPP_ASSERT(selection, "The selection method can't be a nullptr.");
 
         selection_ = std::move(selection);
     }
@@ -42,7 +42,7 @@ namespace gapp::algorithm
 
     void SingleObjective::replacement_method(std::unique_ptr<replacement::Replacement> replacement)
     {
-        GAPP_ASSERT(replacement_, "The population replacement method can't be a nullptr.");
+        GAPP_ASSERT(replacement, "The population replacement method can't be a nullptr.");
 
         replacement_ = std::move(replacement);
     }
