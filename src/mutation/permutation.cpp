@@ -3,9 +3,9 @@
 #include "permutation.hpp"
 #include "../core/candidate.hpp"
 #include "../utility/rng.hpp"
+#include "../utility/algorithm.hpp"
 #include "../utility/utility.hpp"
 #include <algorithm>
-#include <vector>
 #include <tuple>
 #include <utility>
 #include <cstddef>
@@ -73,7 +73,7 @@ namespace gapp::mutation::perm
             const size_t first = rng::randomInt(0_sz, chrom_len - range_len);
             const size_t last  = first + range_len;
 
-            std::shuffle(chromosome.begin() + first, chromosome.begin() + last, rng::prng);
+            detail::shuffle(chromosome.begin() + first, chromosome.begin() + last, rng::prng.generator());
         }
     }
 

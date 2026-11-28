@@ -19,24 +19,35 @@ int main()
     std::cout << "binomial-1: " << rng::randomBinomial(100, 0.01) << "\n";
     std::cout << "binomial-2: " << rng::randomBinomial(100, 0.25) << "\n";
 
-    RCGA ga{ 100 };
+
+    RCGA rcga{ 100 };
     problems::Sphere f{ 3 };
 
     execution_threads(1);
     rng::prng.seed(0x3da99432ab975d26LL);
 
-    const auto solutions0 = ga.solve(f, f.bounds(), 10);
+    const auto solutions0 = rcga.solve(f, f.bounds(), 10);
     std::cout << "single-thread: " << solutions0[0].chromosome[0] << "\n";
 
     execution_threads(7);
     rng::prng.seed(0x3da99432ab975d26LL);
 
-    const auto solutions1 = ga.solve(f, f.bounds(), 10);
+    const auto solutions1 = rcga.solve(f, f.bounds(), 10);
     std::cout << "multi-thread-1: " << solutions1[0].chromosome[0] << "\n";
 
     execution_threads(7);
     rng::prng.seed(0x3da99432ab975d26LL);
 
-    const auto solutions2 = ga.solve(f, f.bounds(), 10);
+    const auto solutions2 = rcga.solve(f, f.bounds(), 10);
     std::cout << "multi-thread-2: " << solutions2[0].chromosome[0] << "\n";
+
+
+    PermutationGA pga{ 100 };
+    problems::TSP52 tsp;
+
+    execution_threads(1);
+    rng::prng.seed(0x3da99432ab975d26LL);
+
+    const auto solutions3 = pga.solve(tsp, 10);
+    std::cout << "permutation: " << solutions3[0].fitness[0] << "\n";
 }
