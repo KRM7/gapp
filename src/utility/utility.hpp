@@ -5,7 +5,7 @@
 
 #include <vector>
 #include <concepts>
-#include <type_traits>
+#include <exception>
 #include <cassert>
 #include <cstdint>
 #include <cstddef>
@@ -41,11 +41,11 @@
 
 
 #if defined(__GNUC__)
-#   define GAPP_UNREACHABLE() __builtin_unreachable()
+#   define GAPP_UNREACHABLE() (assert(false), __builtin_unreachable())
 #elif defined(_MSC_VER)
-#   define GAPP_UNREACHABLE() __assume(false)
+#   define GAPP_UNREACHABLE() (assert(false), __assume(false))
 #else
-#   define GAPP_UNREACHABLE() assert(false);
+#   define GAPP_UNREACHABLE() assert(false)
 #endif
 
 
@@ -125,7 +125,7 @@
 #   define GAPP_TRY try
 #   define GAPP_CATCH(exception) catch (exception)
 #else
-#   define GAPP_THROW(exception_type, msg) GAPP_UNREACHABLE()
+#   define GAPP_THROW(exception_type, msg) std::terminate()
 #   define GAPP_TRY if constexpr (true)
 #   define GAPP_CATCH(exception) if constexpr (false)
 #endif
