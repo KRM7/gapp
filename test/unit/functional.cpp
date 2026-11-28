@@ -4,7 +4,6 @@
 #include "utility/functional.hpp"
 #include <algorithm>
 #include <iterator>
-#include <type_traits>
 #include <utility>
 
 
@@ -199,6 +198,11 @@ TEST_CASE("function_ref", "[functional]")
     REQUIRE(f0(2) == 3);
 
     f0 = &square<int>;
+
+    // discarded return value
+    function_ref<void()> f5 = +[] { return 0; };
+    f5();
+    REQUIRE(f5);
 }
 
 TEST_CASE("move_only_function", "[functional]")
@@ -235,4 +239,9 @@ TEST_CASE("move_only_function", "[functional]")
     f0 = std::move(f3);
     REQUIRE(f0);
     REQUIRE(f0(2) == 4);
+
+    // discarded return value
+    move_only_function<void()> f6 = +[] { return 0; };
+    f6();
+    REQUIRE(f6);
 }

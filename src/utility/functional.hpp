@@ -3,14 +3,11 @@
 #ifndef GAPP_UTILITY_FUNCTIONAL_HPP
 #define GAPP_UTILITY_FUNCTIONAL_HPP
 
-#include "type_traits.hpp"
 #include "utility.hpp"
 #include <algorithm>
 #include <functional>
-#include <array>
 #include <vector>
 #include <memory>
-#include <limits>
 #include <type_traits>
 #include <concepts>
 #include <utility>
@@ -30,6 +27,15 @@ namespace gapp
 
 namespace gapp::detail
 {
+    template<typename Ret, typename Callable, typename... Args>
+    constexpr Ret invoke_r(Callable&& f, Args&&... args) noexcept(std::is_nothrow_invocable_r_v<Ret, Callable, Args...>)
+    {
+        if constexpr (std::is_void_v<Ret>)
+            std::invoke(std::forward<Callable>(f), std::forward<Args>(args)...);
+        else
+            return std::invoke(std::forward<Callable>(f), std::forward<Args>(args)...);
+    }
+
     template<typename ValueType, std::invocable<ValueType&> F>
     auto map(const std::vector<ValueType>& cont, F&& f)
     {
@@ -261,7 +267,7 @@ namespace gapp::detail
         template<typename Callable>
         static Ret invoke_fn(void* f, Args... args) noexcept(std::is_nothrow_invocable_r_v<Ret, Callable&, Args...>)
         {
-            return std::invoke(*reinterpret_cast<Callable*>(f), std::forward<Args>(args)...);
+            return detail::invoke_r<Ret>(*reinterpret_cast<Callable*>(f), std::forward<Args>(args)...);
         }
 
         void* callable_ = nullptr;
@@ -325,7 +331,7 @@ namespace gapp::detail
 
             Ret invoke(Args... args) override
             {
-                return std::invoke(func_, std::forward<Args>(args)...);
+                return detail::invoke_r<Ret>(func_, std::forward<Args>(args)...);
             }
 
             Callable func_;
