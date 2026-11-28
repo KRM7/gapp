@@ -347,7 +347,7 @@ namespace gapp::rng
 {
     bool randomBool() noexcept
     {
-        return bool(rng::prng() & 1u);
+        return bool(rng::prng() >> 63);
     }
 
     template<std::integral IntType>
