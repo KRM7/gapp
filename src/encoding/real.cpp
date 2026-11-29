@@ -4,6 +4,7 @@
 #include "../core/candidate.hpp"
 #include "../utility/rng.hpp"
 #include "../utility/utility.hpp"
+#include <limits>
 
 namespace gapp
 {
@@ -14,6 +15,9 @@ namespace gapp
         Chromosome<RealGene> chrom(chrom_len);
         for (size_t i = 0; i < chrom.size(); i++)
         {
+            GAPP_ASSERT(bounds[i].upper() - bounds[i].lower() <= std::numeric_limits<RealGene>::max(),
+                        "Expected finite range for the gene bounds.");
+
             chrom[i] = rng::randomReal(bounds[i].lower(), bounds[i].upper());
         }
 

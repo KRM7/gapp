@@ -108,8 +108,11 @@ namespace gapp::crossover::real
             const GeneType beta1_prime = alphaToBetaPrime(alpha1);
             const GeneType beta2_prime = alphaToBetaPrime(alpha2);
 
-            const GeneType chrom1 = 0.5 * (parent1.chromosome[i] + parent2.chromosome[i] - beta1_prime * std::abs(parent1.chromosome[i] - parent2.chromosome[i]));
-            const GeneType chrom2 = 0.5 * (parent1.chromosome[i] + parent2.chromosome[i] + beta2_prime * std::abs(parent1.chromosome[i] - parent2.chromosome[i]));
+            const GeneType distance = gene_high - gene_low;
+            const GeneType midpoint = gene_low + 0.5 * distance;
+
+            const GeneType chrom1 = midpoint - beta1_prime * distance;
+            const GeneType chrom2 = midpoint + beta2_prime * distance;
 
             if (bool_dist(prng))
             {

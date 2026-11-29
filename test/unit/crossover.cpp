@@ -281,6 +281,21 @@ TEMPLATE_TEST_CASE("real_crossover", "[crossover]", real::Arithmetic, real::BLXa
 
     REQUIRE(child5.chromosome == parent3.chromosome);
     REQUIRE(child6.chromosome == parent3.chromosome);
+
+
+    constexpr size_t chrom_len2 = 1000;
+    const BoundsVector<RealGene> large_bounds(chrom_len2, { 0.0, math::large<RealGene> });
+
+    Candidate<RealGene> parent5{ Chromosome<RealGene>(chrom_len2, 0.080 * math::large<RealGene>), large_bounds };
+    Candidate<RealGene> parent6{ Chromosome<RealGene>(chrom_len2, 0.999 * math::large<RealGene>), large_bounds };
+    parent5.fitness = { 0.0 };
+    parent6.fitness = { 0.0 };
+
+    crossover.crossover_rate(1.0);
+    auto [child7, child8] = crossover(context, parent5, parent6);
+
+    REQUIRE(std::all_of(child7.chromosome.begin(), child7.chromosome.end(), detail::between(0.0, math::large<RealGene>)));
+    REQUIRE(std::all_of(child8.chromosome.begin(), child8.chromosome.end(), detail::between(0.0, math::large<RealGene>)));
 }
 
 TEST_CASE("mixed_crossover", "[crossover]")

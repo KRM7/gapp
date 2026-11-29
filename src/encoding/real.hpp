@@ -27,6 +27,9 @@ namespace gapp
     /**
     * Real-encoded genetic algorithm class. This is the main solver
     * that should be used for real-encoded objective functions.
+    *
+    * The bounds used for the genes must be finite, along with their
+    * interval.
     */
     class RCGA final : public GA<RealGene>
     {
