@@ -19,17 +19,20 @@ namespace gapp::stopping::dtl
             left_(std::move(left)), right_(std::move(right))
         {}
 
-    private:
         void initialize(const GaInfo& ga) override
         {
             left_.initialize(ga);
             right_.initialize(ga);
         }
 
+    private:
+
         bool stop_condition(const GaInfo& ga) override
         {
-            // short-circuiting is fine here, since the GA will be stopped anyway if left_ returns true.
-            return std::invoke(left_, ga) || std::invoke(right_, ga);   
+            // Both of the stop conditions should be evaluated, so avoid short circuits with logical ops.
+            // This is needed since the OR might be used inside another composite condition, where left_
+            // returning true might not mean that the algorithm will be terminated.
+            return std::invoke(left_, ga) + std::invoke(right_, ga);
         }
 
         Left left_;
@@ -44,12 +47,13 @@ namespace gapp::stopping::dtl
             left_(std::move(left)), right_(std::move(right))
         {}
 
-    private:
         void initialize(const GaInfo& ga) override
         {
             left_.initialize(ga);
             right_.initialize(ga);
         }
+
+    private:
 
         bool stop_condition(const GaInfo& ga) override
         {
@@ -70,11 +74,12 @@ namespace gapp::stopping::dtl
             base_(std::move(base))
         {}
 
-    private:
         void initialize(const GaInfo& ga) override
         {
             base_.initialize(ga);
         }
+
+    private:
 
         bool stop_condition(const GaInfo& ga) override
         {
