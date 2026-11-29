@@ -43,7 +43,7 @@
 #if defined(__GNUC__)
 #   define GAPP_UNREACHABLE() (assert(false), __builtin_unreachable())
 #elif defined(_MSC_VER)
-#   define GAPP_UNREACHABLE() (assert(false), __assume(false))
+#   define GAPP_UNREACHABLE() __assume(false)
 #else
 #   define GAPP_UNREACHABLE() assert(false)
 #endif
