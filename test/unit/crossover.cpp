@@ -201,18 +201,26 @@ TEST_CASE("cycle_crossover", "[crossover]")
 
 TEST_CASE("edge_crossover", "[crossover]")
 {
+    // There are no ties between the neighbours for these parents, so the children don't depend on the rng
     const Candidate<PermutationGene> parent1{ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 } };
-    const Candidate<PermutationGene> parent2{ { 4, 5, 0, 6, 1, 2, 8, 3, 9, 7 } };
+    const Candidate<PermutationGene> parent2{ { 3, 5, 2, 1, 0, 6, 7, 4, 8, 9 } };
 
     auto child1 = edgeCrossoverImpl(parent1, parent2);
     auto child2 = edgeCrossoverImpl(parent2, parent1);
 
-    REQUIRE(child1.chromosome == Chromosome<PermutationGene>{ { 0, 5, 4, 1, 6, 7, 9, 8, 3, 2 } });
-    REQUIRE(child2.chromosome == Chromosome<PermutationGene>{ { 4, 5, 0, 6, 1, 2, 3, 9, 8, 7 } });
+    REQUIRE(child1.chromosome == Chromosome<PermutationGene>{ { 0, 1, 2, 3, 5, 6, 7, 4, 8, 9 } });
+    REQUIRE(child2.chromosome == Chromosome<PermutationGene>{ { 3, 2, 1, 0, 6, 5, 4, 7, 8, 9 } });
 
     auto child3 = edgeCrossoverImpl(parent1, parent1);
 
     REQUIRE(child3.chromosome == parent1.chromosome);
+
+    const Candidate<PermutationGene> parent3{ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 } };
+    const Candidate<PermutationGene> parent4{ { 9, 8, 6, 1, 4, 3, 2, 0, 5, 7 } };
+
+    auto child4 = edgeCrossoverImpl(parent3, parent4);
+
+    REQUIRE(child4.chromosome == Chromosome<PermutationGene>{ { 0, 2, 3, 4, 1, 6, 5, 7, 8, 9 } });
 }
 
 TEST_CASE("pmx_crossover", "[crossover]")
