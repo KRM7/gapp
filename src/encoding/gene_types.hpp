@@ -72,7 +72,7 @@ namespace gapp
     template<typename GeneType>
     struct is_partially_bounded_gene : is_bounded_gene<GeneType> {};
 
-    template<template<typename...> class MixedGene, typename... Ts>
+    template<typename... Ts>
     struct is_partially_bounded_gene<MixedGene<Ts...>> : std::disjunction<is_bounded_gene<Ts>...> {};
 
     /**

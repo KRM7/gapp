@@ -8,10 +8,15 @@ using namespace gapp;
 struct CustomGeneType {};
 struct CustomBoundedGeneType {};
 
+template<typename T> struct CustomTemplateGeneType {};
+template<typename T> struct CustomBoundedTemplateGeneType {};
+
 namespace gapp
 {
     template<> struct is_bounded_gene<CustomBoundedGeneType> : std::true_type {};
-}
+    template<typename T> struct is_bounded_gene<CustomBoundedTemplateGeneType<T>> : std::true_type {};
+
+} // namespace gapp
 
 TEST_CASE("is_bounded_gene", "[gene_types]")
 {
@@ -30,6 +35,9 @@ TEST_CASE("is_partially_bounded_gene", "[gene_types]")
 
     STATIC_REQUIRE(is_partially_bounded_gene_v<CustomBoundedGeneType>);
     STATIC_REQUIRE(!is_partially_bounded_gene_v<CustomGeneType>);
+
+    STATIC_REQUIRE(is_partially_bounded_gene_v<CustomBoundedTemplateGeneType<BinaryGene>>);
+    STATIC_REQUIRE(!is_partially_bounded_gene_v<CustomTemplateGeneType<RealGene>>);
 
     STATIC_REQUIRE(is_partially_bounded_gene_v<MixedGene<RealGene, BinaryGene>>);
     STATIC_REQUIRE(!is_partially_bounded_gene_v<MixedGene<PermutationGene, BinaryGene>>);
