@@ -477,8 +477,17 @@ namespace gapp
         Population<T> population;
         population.reserve(pop_size);
 
-        const size_t npreset = std::min(size_t(pop_size), initial_population.size());
-        std::move(initial_population.begin(), initial_population.begin() + npreset, std::back_inserter(population));
+        const size_t preset_size = std::min(*pop_size, initial_population.size());
+
+        for (size_t i = 0; i < preset_size; i++)
+        {
+            population.push_back(std::move(initial_population[i]));
+
+            bounded_component_genes_t<T>::apply([&]<typename... Us>()
+            {
+                ( (static_cast<Candidate<Us>&>(population[i]).gene_bounds = gene_bounds<Us>()), ... );
+            });
+        }
 
         while (population.size() < pop_size)
         {
