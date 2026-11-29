@@ -2,13 +2,10 @@
 
 #include "stop_condition.hpp"
 #include "../core/ga_info.hpp"
-#include "../core/population.hpp"
 #include "../metrics/pop_stats.hpp"
 #include "../utility/math.hpp"
 #include "../utility/utility.hpp"
 #include <algorithm>
-#include <vector>
-#include <stdexcept>
 
 namespace gapp::stopping
 {
@@ -20,7 +17,7 @@ namespace gapp::stopping
 
         for (size_t i = 0; i < new_val.size(); i++)
         {
-            if (new_val[i] >= (best_so_far[i] + delta))
+            if ((new_val[i] - best_so_far[i]) >= delta)
             {
                 best_so_far[i] = new_val[i];
                 improved = true;

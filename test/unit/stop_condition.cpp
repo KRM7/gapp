@@ -7,13 +7,23 @@
 using namespace gapp;
 using namespace gapp::stopping;
 
-struct Tradeoff final : public FitnessFunction<RealGene, 1>
+struct TradeoffFitness final : public FitnessFunction<RealGene, 1>
 {
     FitnessVector invoke(const Candidate<RealGene>& sol) const override
     {
         return { sol.chromosome[0], -sol.chromosome[0] };
     }
 };
+
+struct ConstantFitness final : public FitnessFunction<BinaryGene, 10>
+{
+    explicit ConstantFitness(double value) : value_(value) {}
+
+    FitnessVector invoke(const Candidate<BinaryGene>&) const override { return { value_ }; }
+
+    double value_;
+};
+
 
 TEST_CASE("fitness_value_stop_condition", "[stop_condition]")
 {
@@ -24,7 +34,7 @@ TEST_CASE("fitness_value_stop_condition", "[stop_condition]")
     SECTION("reachable threshold")
     {
         ga.stop_condition(stopping::FitnessValue({ 0.0, -1.0 }));
-        ga.solve(Tradeoff{}, Bounds{ 0.0, 1.0 }, max_gen);
+        ga.solve(TradeoffFitness{}, Bounds{ 0.0, 1.0 }, max_gen);
 
         REQUIRE(ga.generation_cntr() == 0);
     }
@@ -32,10 +42,30 @@ TEST_CASE("fitness_value_stop_condition", "[stop_condition]")
     SECTION("unreachable threshold")
     {
         ga.stop_condition(stopping::FitnessValue({ 0.5, 0.5 }));
-        ga.solve(Tradeoff{}, Bounds{ 0.0, 1.0 }, max_gen);
+        ga.solve(TradeoffFitness{}, Bounds{ 0.0, 1.0 }, max_gen);
 
         REQUIRE(ga.generation_cntr() == max_gen - 1);
     }
+}
+
+TEST_CASE("fitness_mean_stall_stop_condition", "[stop_condition]")
+{
+    BinaryGA ga(10);
+
+    ga.stop_condition(FitnessMeanStall{ 2 });
+    ga.solve(ConstantFitness{ 1E+16 }, 10);
+
+    REQUIRE(ga.generation_cntr() == 3);
+}
+
+TEST_CASE("fitness_best_stall_stop_condition", "[stop_condition]")
+{
+    BinaryGA ga(10);
+
+    ga.stop_condition(FitnessBestStall{ 2 });
+    ga.solve(ConstantFitness{ 1E+16 }, 10);
+
+    REQUIRE(ga.generation_cntr() == 3);
 }
 
 TEST_CASE("composite_stop_condition", "[stop_condition]")
