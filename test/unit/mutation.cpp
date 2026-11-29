@@ -141,6 +141,31 @@ TEMPLATE_TEST_CASE("perm_mutation", "[mutation]", perm::Inversion, perm::Shift, 
     ));
 }
 
+TEST_CASE("perm_mutation_shift_range", "[mutation]")
+{
+    PermutationGA context;
+    context.solve(DummyFitnessFunction<PermutationGene>(2), 1);
+
+    Candidate<PermutationGene> candidate{ { 0, 1 } };
+    candidate.fitness = { 0.0 };
+
+    SECTION("range = 1.0")
+    {
+        perm::Shift mutation{ /*pm=*/1.0, /*range_max=*/1.0 };
+
+        mutation(context, candidate);
+        REQUIRE(candidate.chromosome == Chromosome<PermutationGene>{ { 1, 0 } });
+    }
+
+    SECTION("range = 0.0")
+    {
+        perm::Shift mutation{ /*pm=*/1.0, /*range_max=*/0.0 };
+
+        mutation(context, candidate);
+        REQUIRE(candidate.chromosome == Chromosome<PermutationGene>{ { 1, 0 } });
+    }
+}
+
 TEMPLATE_TEST_CASE("integer_mutation", "[mutation]", integer::Uniform)
 {
     using Mutation = TestType;
