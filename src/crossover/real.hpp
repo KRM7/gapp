@@ -84,9 +84,10 @@ namespace gapp::crossover::real
     * This crossover operator is based on the single-point crossover used in the binary encoded %GA.
     * 
     * This crossover has a single parameter (eta), which controls the shape of the probability
-    * distribution the child genes are chosen from. Larger eta values lead to children further away
-    * from the parents, while smaller values will result in the children being closer to the parents.
-    * Typical values for eta are in the range [1.0, 5.0].
+    * distribution the child genes are chosen from. Larger eta values lead to children closer
+    * to the parents, while smaller values will result in the children being further away from
+    * the parents.
+    * Typical values for this parameter are in the range [2.0, 20.0].
     */
     class SimulatedBinary final : public Crossover<RealGene>
     {

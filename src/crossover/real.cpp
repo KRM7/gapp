@@ -79,8 +79,13 @@ namespace gapp::crossover::real
 
         Candidate child1{ parent1 }, child2{ parent2 };
 
+        auto& prng = rng::prng.generator();
+        rng::uniform_bool_distribution bool_dist;
+
         for (size_t i = 0; i < chrom_len; i++)
         {
+            if (bool_dist(prng)) continue;
+
             const auto& [gene_low, gene_high] = std::minmax(parent1.chromosome[i], parent2.chromosome[i]);
 
             /* Handle the edge case where the 2 genes are equal. */
@@ -92,19 +97,30 @@ namespace gapp::crossover::real
             const GeneType alpha1 = 2.0 - std::pow(beta1, -(eta_ + 1.0));
             const GeneType alpha2 = 2.0 - std::pow(beta2, -(eta_ + 1.0));
 
-            const auto alphaToBetaPrime = [this](GeneType alpha)
-            {
-                const double u = rng::randomReal<GeneType>();
+            const double u = rng::randomReal<GeneType>();
 
-                return (u <= 1.0 / alpha) ? std::pow(u * alpha, -(eta_ + 1.0)) :
-                                            std::pow(1.0 / (2.0 - u * alpha), -(eta_ + 1.0));
+            const auto alphaToBetaPrime = [&](GeneType alpha)
+            {
+                return (u <= 1.0 / alpha) ? std::pow(u * alpha, 1.0 / (eta_ + 1.0)) :
+                                            std::pow(1.0 / (2.0 - u * alpha), 1.0 / (eta_ + 1.0));
             };
 
             const GeneType beta1_prime = alphaToBetaPrime(alpha1);
             const GeneType beta2_prime = alphaToBetaPrime(alpha2);
 
-            child1.chromosome[i] = 0.5 * (parent1.chromosome[i] + parent2.chromosome[i] - beta1_prime * std::abs(parent1.chromosome[i] - parent2.chromosome[i]));
-            child2.chromosome[i] = 0.5 * (parent1.chromosome[i] + parent2.chromosome[i] + beta2_prime * std::abs(parent1.chromosome[i] - parent2.chromosome[i]));
+            const GeneType chrom1 = 0.5 * (parent1.chromosome[i] + parent2.chromosome[i] - beta1_prime * std::abs(parent1.chromosome[i] - parent2.chromosome[i]));
+            const GeneType chrom2 = 0.5 * (parent1.chromosome[i] + parent2.chromosome[i] + beta2_prime * std::abs(parent1.chromosome[i] - parent2.chromosome[i]));
+
+            if (bool_dist(prng))
+            {
+                child1.chromosome[i] = chrom1;
+                child2.chromosome[i] = chrom2;
+            }
+            else
+            {
+                child1.chromosome[i] = chrom2;
+                child2.chromosome[i] = chrom1;
+            }
 
             /* The children's genes might be outside the allowed interval. */
             child1.chromosome[i] = std::clamp(child1.chromosome[i], bounds[i].lower(), bounds[i].upper());

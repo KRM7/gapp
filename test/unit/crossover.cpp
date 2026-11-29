@@ -263,10 +263,10 @@ TEMPLATE_TEST_CASE("real_crossover", "[crossover]", real::Arithmetic, real::BLXa
 
     auto [child3, child4] = crossover(context, parent3, parent4);
 
-    REQUIRE(child1.chromosome.size() == chrom_len);
-    REQUIRE(child2.chromosome.size() == chrom_len);
-    REQUIRE(std::all_of(child1.chromosome.begin(), child1.chromosome.end(), detail::between(0.0, 1.0)));
-    REQUIRE(std::all_of(child2.chromosome.begin(), child2.chromosome.end(), detail::between(0.0, 1.0)));
+    REQUIRE(child3.chromosome.size() == chrom_len);
+    REQUIRE(child4.chromosome.size() == chrom_len);
+    REQUIRE(std::all_of(child3.chromosome.begin(), child3.chromosome.end(), detail::between(0.0, 1.0)));
+    REQUIRE(std::all_of(child4.chromosome.begin(), child4.chromosome.end(), detail::between(0.0, 1.0)));
 
 
     auto [child5, child6] = crossover(context, parent3, parent3);
