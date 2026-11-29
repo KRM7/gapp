@@ -7,8 +7,6 @@
 #include <numeric>
 #include <span>
 #include <functional>
-#include <iterator>
-#include <type_traits>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -29,6 +27,18 @@ namespace gapp::math
         }
 
         return false;
+    }
+
+    bool paretoCompareWeakLess(std::span<const double> lhs, std::span<const double> rhs) noexcept
+    {
+        GAPP_ASSERT(lhs.size() == rhs.size());
+
+        for (size_t i = 0; i < lhs.size(); i++)
+        {
+            if (floatIsLess(rhs[i], lhs[i])) return false;
+        }
+
+        return true;
     }
 
     std::int8_t paretoCompare(std::span<const double> lhs, std::span<const double> rhs) noexcept

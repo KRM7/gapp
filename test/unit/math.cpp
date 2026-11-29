@@ -274,6 +274,50 @@ TEST_CASE("pareto_compare_less", "[math]")
     }
 }
 
+TEST_CASE("pareto_compare_weak_less", "[math]")
+{
+    auto [abs, rel] = GENERATE(std::pair{ 0.0, 0.0 }, std::pair{ 1E-12, 10 * eps<double> });
+
+    ScopedTolerances _(abs, rel);
+    INFO("Relative tolerance eps: " << rel << ", absolute tolerance: " << abs);
+
+    const std::vector vec = { 3.0, 2.0, 1.0 };
+
+    SECTION("self")
+    {
+        REQUIRE(paretoCompareWeakLess(vec, vec));
+    }
+
+    SECTION("bigger")
+    {
+        const std::vector other = { 3.0, 3.0, 1.0 };
+
+        REQUIRE(paretoCompareWeakLess(vec, other));
+        REQUIRE(!paretoCompareWeakLess(other, vec));
+    }
+
+    SECTION("equal")
+    {
+        const std::vector other = { 4.0, 5.1, 0.0 };
+
+        REQUIRE(!paretoCompareWeakLess(vec, other));
+        REQUIRE(!paretoCompareWeakLess(other, vec));
+    }
+
+    SECTION("1D")
+    {
+        REQUIRE(paretoCompareWeakLess(std::vector{ 1.0 }, std::vector{ 1.0 }));
+
+        REQUIRE(paretoCompareWeakLess(std::vector{ 1.0 }, std::vector{ 2.3 }));
+        REQUIRE(!paretoCompareWeakLess(std::vector{ 2.3 }, std::vector{ 1.0 }));
+    }
+
+    SECTION("empty")
+    {
+        REQUIRE(paretoCompareWeakLess({}, {}));
+    }
+}
+
 TEST_CASE("pareto_compare_three_way", "[math]")
 {
     auto [abs, rel] = GENERATE(std::pair{ 0.0, 0.0 }, std::pair{ 1E-12, 10 * eps<double> });

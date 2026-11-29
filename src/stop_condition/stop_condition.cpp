@@ -48,7 +48,7 @@ namespace gapp::stopping
         return std::any_of(fitness_matrix.begin(), fitness_matrix.end(),
         [&](const auto& fitness_vector) noexcept
         {
-            return !math::paretoCompareLess(fitness_vector, fitness_threshold_);
+            return math::paretoCompareWeakLess(fitness_threshold_, fitness_vector);
         });
     }
 

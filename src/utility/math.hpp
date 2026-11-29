@@ -143,9 +143,12 @@ namespace gapp::math
     /* Pareto comparison for fp ranges. Returns true if lhs is dominated by rhs (lhs < rhs), assuming maximization. */
     bool paretoCompareLess(std::span<const double> lhs, std::span<const double> rhs) noexcept;
 
+    /* Pareto comparison for fp ranges. Returns true if lhs is weakly dominated by rhs, assuming maximization. */
+    bool paretoCompareWeakLess(std::span<const double> lhs, std::span<const double> rhs) noexcept;
+
     /* Pareto comparison for fp ranges. Returns -1 if (lhs < rhs), 1 if (lhs > rhs), and 0 if (lhs == rhs). */
     std::int8_t paretoCompare(std::span<const double> lhs, std::span<const double> rhs) noexcept;
-    
+
     /* Calculate the length of a vector. */
     double euclideanNorm(std::span<const double> vec) noexcept;
 
