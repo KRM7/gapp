@@ -87,7 +87,13 @@ namespace gapp::selection
 
     void Rank::prepareSelectionsImpl(const GaInfo&, const PopulationView& pop)
     {
-        GAPP_ASSERT(pop.size() > 1);
+        GAPP_ASSERT(!pop.empty());
+
+        if (pop.size() == 1)
+        {
+            cdf_ = { 1.0 };
+            return;
+        }
 
         FitnessVector fvec = detail::toFitnessVector(pop);
         const auto indices = detail::argsort(fvec.begin(), fvec.end());
