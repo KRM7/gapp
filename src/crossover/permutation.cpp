@@ -218,15 +218,27 @@ namespace gapp::crossover::impl
             PermutationGene last_gene = child.chromosome.back();
             PermutationGene next_gene = is_used.find_first(false);
 
+            size_t min_neighbour_count = size_t(-1);
+            size_t tie_count = 1;
+
             for (PermutationGene neighbour : nb_lists[last_gene])
             {
                 if (neighbour == NeighbourList::EMPTY) continue;
 
                 nb_lists[neighbour].remove(last_gene);
 
-                if (nb_lists[neighbour].size() <= nb_lists[next_gene].size())
+                const size_t this_neighbour_count = nb_lists[neighbour].size();
+
+                if (this_neighbour_count < min_neighbour_count)
                 {
+                    min_neighbour_count = this_neighbour_count;
                     next_gene = neighbour;
+                    tie_count = 1;
+                }
+                else if (this_neighbour_count == min_neighbour_count)
+                {
+                    if (rng::randomInt(0_sz, tie_count++) == 0)
+                        next_gene = neighbour;
                 }
             }
 
