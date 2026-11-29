@@ -228,7 +228,7 @@ namespace gapp::rng
         constexpr normal_distribution(T mean, T stddev) noexcept :
             mean_(mean), stddev_(stddev)
         {
-            GAPP_ASSERT(stddev_ > 0.0);
+            GAPP_ASSERT(stddev_ >= 0.0);
         }
 
         template<rng::prng64 G>
@@ -346,7 +346,7 @@ namespace gapp::rng
         constexpr normal_distribution_polar(T mean, T stddev) noexcept :
             mean_(mean), stddev_(stddev)
         {
-            GAPP_ASSERT(stddev_ > 0.0);
+            GAPP_ASSERT(stddev_ >= 0.0);
         }
 
         template<rng::prng64 G>

@@ -5,7 +5,6 @@
 #include "../core/ga_info.hpp"
 #include "../utility/rng.hpp"
 #include "../utility/utility.hpp"
-#include <vector>
 #include <cstddef>
 
 namespace gapp::mutation::integer
@@ -26,6 +25,9 @@ namespace gapp::mutation::integer
 
         for (const auto& idx : mutated_indices)
         {
+            if (bounds[idx].lower() == bounds[idx].upper())
+                continue;
+
             GeneType old_gene = chromosome[idx];
             GeneType new_gene = rng::randomInt(bounds[idx].lower(), bounds[idx].upper());
 
@@ -33,7 +35,7 @@ namespace gapp::mutation::integer
             {
                 new_gene = rng::randomInt(bounds[idx].lower(), bounds[idx].upper());
             }
-            
+
             chromosome[idx] = new_gene;
         }
     }

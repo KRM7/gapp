@@ -226,6 +226,16 @@ TEST_CASE("normal_distribution", "[distribution]")
     REQUIRE(dist.max() == math::inf<double>);
 
     REQUIRE_NOTHROW(dist(rng::prng));
+
+
+    rng::normal_distribution<double> dist2(2.0, 0.0);
+    REQUIRE(dist2.mean() == 2.0);
+    REQUIRE(dist2.stddev() == 0.0);
+
+    REQUIRE(dist2.min() == -math::inf<double>);
+    REQUIRE(dist2.max() == math::inf<double>);
+
+    REQUIRE(dist2(rng::prng) == 2.0);
 }
 
 TEST_CASE("small_poisson_distribution", "[distribution]")

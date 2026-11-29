@@ -208,6 +208,22 @@ TEMPLATE_TEST_CASE("integer_mutation", "[mutation]", integer::Uniform)
     );
 }
 
+TEST_CASE("integer_mutation_fixed_gene", "[mutation]")
+{
+    const BoundsVector<IntegerGene> bounds{ { 0, 1 }, { 2, 2 }, { 0, 1 } };
+
+    IntegerGA context;
+    context.solve(DummyFitnessFunction<IntegerGene>(3), bounds, 1);
+
+    Candidate<IntegerGene> candidate{ { 0, 2, 1 }, bounds };
+    candidate.fitness = { 0.0 };
+
+    integer::Uniform mutation{ 1.0 };
+
+    mutation(context, candidate);
+    REQUIRE(candidate.chromosome == Chromosome<IntegerGene>{ { 1, 2, 0 } });
+}
+
 TEST_CASE("mixed_mutation", "[mutation]")
 {
     Mixed mutation{ binary::Flip{ 0.0 }, real::Boundary{ 0.0 } };
