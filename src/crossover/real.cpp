@@ -56,10 +56,12 @@ namespace gapp::crossover::real
         {
             /* Calc interval to generate the childrens genes on. */
             const auto& [range_min, range_max] = std::minmax(parent1.chromosome[i], parent2.chromosome[i]);
-            GeneType range_ext = alpha_ * (range_max - range_min);
+            const GeneType range = range_max - range_min;
+
             /* Generate genes from an uniform distribution on the interval. */
-            child1.chromosome[i] = rng::randomReal(range_min - range_ext, range_max + range_ext);
-            child2.chromosome[i] = rng::randomReal(range_min - range_ext, range_max + range_ext);
+            child1.chromosome[i] = range_min + range * rng::randomReal(-alpha_, 1.0 + alpha_);
+            child2.chromosome[i] = range_min + range * rng::randomReal(-alpha_, 1.0 + alpha_);
+
             /* The children's genes might be outside the allowed interval. */
             child1.chromosome[i] = std::clamp(child1.chromosome[i], bounds[i].lower(), bounds[i].upper());
             child2.chromosome[i] = std::clamp(child2.chromosome[i], bounds[i].lower(), bounds[i].upper());
