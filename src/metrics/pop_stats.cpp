@@ -6,6 +6,7 @@
 #include "../utility/algorithm.hpp"
 #include "../utility/iterators.hpp"
 #include "../utility/thread_pool.hpp"
+#include "../utility/math.hpp"
 #include "../utility/utility.hpp"
 #include <vector>
 #include <span>
@@ -79,7 +80,7 @@ namespace gapp::detail
         {
             for (size_t i = 0; i < fitness_vector.size(); i++)
             {
-                fitness_variance[i] += std::pow(fitness_vector[i] - fitness_mean[i], 2) * ninv;
+                fitness_variance[i] += math::square(fitness_vector[i] - fitness_mean[i]) * ninv;
             }
         });
 

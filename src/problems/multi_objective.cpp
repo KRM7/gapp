@@ -35,7 +35,7 @@ namespace gapp::problems
 
         for (size_t i = 0; i < sol.size() - 1; i++)
         {
-            f1 -= 10.0 * std::exp(-0.2 * std::sqrt(std::pow(sol[i], 2) + std::pow(sol[i + 1], 2)));
+            f1 -= 10.0 * std::exp(-0.2 * std::sqrt(sol[i] * sol[i] + sol[i + 1] * sol[i + 1]));
             f2 += std::pow(std::abs(sol[i]), 0.8) + 5.0 * std::sin(std::pow(sol[i], 3));
         }
         f2 += std::pow(std::abs(sol.back()), 0.8) + 5.0 * std::sin(std::pow(sol.back(), 3));
@@ -145,7 +145,7 @@ namespace gapp::problems
 
         double f1 = sol[0];
 
-        constexpr auto transform = [](double val) noexcept { return std::pow(val, 2) - 10.0 * std::cos(4.0 * pi * val); };
+        constexpr auto transform = [](double val) noexcept { return val * val - 10.0 * std::cos(4.0 * pi * val); };
 
         double g = std::transform_reduce(sol.begin() + 1, sol.end(), 0.0, std::plus{}, transform);
         g = 1.0 + 10.0 * (sol.size() - 1.0) + g;

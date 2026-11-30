@@ -1,6 +1,7 @@
 /* Copyright (c) 2022 Krisztián Rugási. Subject to the MIT License. */
 
 #include "many_objective.hpp"
+#include "../utility/math.hpp"
 #include "../utility/utility.hpp"
 #include <algorithm>
 #include <numeric>
@@ -24,7 +25,7 @@ namespace gapp::problems
         double g = double(last - first);
         for (; first != last; ++first)
         {
-            g += std::pow(*first - 0.5, 2) - std::cos(20.0 * pi * (*first - 0.5));
+            g += math::square(*first - 0.5) - std::cos(20.0 * pi * (*first - 0.5));
         }
 
         return 100.0 * g;
@@ -37,7 +38,7 @@ namespace gapp::problems
         double g = 0.0;
         for (; first != last; ++first)
         {
-            g += std::pow(*first - 0.5, 2);
+            g += math::square(*first - 0.5);
         }
 
         return g;

@@ -175,6 +175,10 @@ namespace gapp::math
     double stdDev(std::span<const double> vec, double mean) noexcept;
 
 
+    /* Returns x * x. */
+    template<typename T>
+    constexpr T square(T x) noexcept { return x * x; }
+
     /* Computes the value of the function [ f(x) = integral sin(x)^n dx ] at x. */
     double integralSinPow(size_t exponent, double x) noexcept;
 

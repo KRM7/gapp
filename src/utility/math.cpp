@@ -84,7 +84,7 @@ namespace gapp::math
 
         return std::transform_reduce(v1.begin(), v1.end(), v2.begin(), 0.0,
                                      std::plus{},
-                                     [](double lhs, double rhs) noexcept { return std::pow(lhs - rhs, 2); });
+                                     [](double lhs, double rhs) noexcept { return square(lhs - rhs); });
     }
 
     double perpendicularDistanceSq(std::span<const double> line, std::span<const double> point) noexcept
@@ -96,7 +96,7 @@ namespace gapp::math
 
         return std::transform_reduce(line.begin(), line.end(), point.begin(), 0.0,
                                      std::plus{},
-                                     [k](double l, double p) noexcept { return std::pow(p - k * l, 2); });
+                                     [k](double l, double p) noexcept { return square(p - k * l); });
     }
 
     double volumeBetween(std::span<const double> p1, std::span<const double> p2) noexcept
@@ -127,7 +127,7 @@ namespace gapp::math
         const double var = std::transform_reduce(vec.begin(), vec.end(), 0.0, std::plus{},
         [mean, n = 1.0 / std::sqrt(vec.size())](double val) noexcept
         {
-            return std::pow(n * (val - mean), 2);
+            return square(n * (val - mean));
         });
 
         return std::sqrt(var);

@@ -1,6 +1,7 @@
 /* Copyright (c) 2022 Krisztián Rugási. Subject to the MIT License. */
 
 #include "single_objective.hpp"
+#include "../utility/math.hpp"
 #include "../utility/utility.hpp"
 #include "../utility/functional.hpp"
 #include <numeric>
@@ -23,7 +24,7 @@ namespace gapp::problems
         double fx = 10.0 * sol.size();
         for (double var : sol)
         {
-            fx += std::pow(var, 2) - 10.0 * std::cos(2.0 * pi * var);
+            fx += math::square(var) - 10.0 * std::cos(2.0 * pi * var);
         }
 
         return { -fx };
@@ -36,7 +37,7 @@ namespace gapp::problems
         double fx = 0.0;
         for (size_t i = 0; i < sol.size() - 1; i++)
         {
-            fx += 100.0 * std::pow((sol[i + 1] - std::pow(sol[i], 2)), 2) + std::pow(sol[i] - 1.0, 2);
+            fx += 100.0 * math::square(sol[i + 1] - sol[i] * sol[i]) + math::square(sol[i] - 1.0);
         }
 
         return { -fx };
@@ -59,7 +60,7 @@ namespace gapp::problems
         double fm = 1.0;
         for (size_t i = 0; i < sol.size(); i++)
         {
-            fx += std::pow(sol[i], 2);
+            fx += sol[i] * sol[i];
             fm *= std::cos(sol[i] / std::sqrt(i + 1.0));
         }
 
@@ -74,7 +75,7 @@ namespace gapp::problems
         double f2 = 0.0;
         for (double var : sol)
         {
-            f1 += std::pow(var, 2);
+            f1 += var * var;
             f2 += std::cos(2.0 * pi * var);
         }
         f1 = std::exp(-0.2 * std::sqrt(f1 / sol.size()));
@@ -91,12 +92,12 @@ namespace gapp::problems
 
         constexpr auto fw = detail::multiply_add(0.25, 0.75);
 
-        double fx = std::pow(std::sin(pi * fw(sol[0])), 2);
+        double fx = math::square(std::sin(pi * fw(sol[0])));
         for (size_t i = 0; i < sol.size() - 1; i++)
         {
-            fx += std::pow(fw(sol[i]) - 1.0, 2) * (1.0 + 10.0 * std::pow(std::sin(pi * fw(sol[i]) + 1.0), 2));
+            fx += math::square(fw(sol[i]) - 1.0) * (1.0 + 10.0 * math::square(std::sin(pi * fw(sol[i]) + 1.0)));
         }
-        fx += std::pow(fw(sol.back()) - 1.0, 2) * (1.0 + std::pow(std::sin(2.0 * pi * fw(sol.back())), 2));
+        fx += math::square(fw(sol.back()) - 1.0) * (1.0 + math::square(std::sin(2.0 * pi * fw(sol.back()))));
 
         return { -fx };
     }
