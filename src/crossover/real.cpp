@@ -113,8 +113,8 @@ namespace gapp::crossover::real
             const GeneType distance = gene_high - gene_low;
             const GeneType midpoint = gene_low + 0.5 * distance;
 
-            const GeneType chrom1 = midpoint - beta1_prime * distance;
-            const GeneType chrom2 = midpoint + beta2_prime * distance;
+            const GeneType chrom1 = midpoint - beta1_prime * (0.5 * distance);
+            const GeneType chrom2 = midpoint + beta2_prime * (0.5 * distance);
 
             if (bool_dist(prng))
             {
