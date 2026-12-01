@@ -12,12 +12,12 @@ jobs:
         include:
           - cxx: clang++-18
             pkgs: clang-18 llvm-18
-            
+
     env:
       ASAN_OPTIONS: check_initialization_order=1:strict_init_order=1:detect_stack_use_after_return=1:detect_leaks=1
-      UBSAN_OPTIONS: print_stacktrace=1:print_summary=1
+      UBSAN_OPTIONS: print_stacktrace=1:print_summary=1:halt_on_error=1
       TSAN_OPTIONS: verbosity=1:force_seq_cst_atomics=0
-      
+
     defaults:
       run:
         working-directory: ${{ github.workspace }}/build
@@ -47,7 +47,7 @@ jobs:
 
     - name: build
       run: cmake --build . --parallel
-    
+  
     - name: run-unit-tests
       run: ctest --output-on-failure --schedule-random
 
