@@ -11,7 +11,7 @@ class StopCondition
 
 .. code-block::
 
-   #include <stopping/stop_condition_base.hpp>
+   #include <stop_condition/stop_condition_base.hpp>
 
 .. doxygenclass:: gapp::stopping::StopCondition
    :project: gapp
@@ -25,7 +25,7 @@ class FitnessEvals
 
 .. code-block::
 
-   #include <stopping/stop_condition.hpp>
+   #include <stop_condition/stop_condition.hpp>
 
 .. doxygenclass:: gapp::stopping::FitnessEvals
    :project: gapp
@@ -38,7 +38,7 @@ class FitnessValue
 
 .. code-block::
 
-   #include <stopping/stop_condition.hpp>
+   #include <stop_condition/stop_condition.hpp>
 
 .. doxygenclass:: gapp::stopping::FitnessValue
    :project: gapp
@@ -51,7 +51,7 @@ class FitnessMeanStall
 
 .. code-block::
 
-   #include <stopping/stop_condition.hpp>
+   #include <stop_condition/stop_condition.hpp>
 
 .. doxygenclass:: gapp::stopping::FitnessMeanStall
    :project: gapp
@@ -64,7 +64,7 @@ class FitnessBestStall
 
 .. code-block::
 
-   #include <stopping/stop_condition.hpp>
+   #include <stop_condition/stop_condition.hpp>
 
 .. doxygenclass:: gapp::stopping::FitnessBestStall
    :project: gapp
@@ -77,7 +77,7 @@ class NoEarlyStop
 
 .. code-block::
 
-   #include <stopping/stop_condition.hpp>
+   #include <stop_condition/stop_condition.hpp>
 
 .. doxygenclass:: gapp::stopping::NoEarlyStop
    :project: gapp

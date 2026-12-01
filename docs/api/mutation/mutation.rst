@@ -21,7 +21,7 @@ class Mutation
 
 .. code-block::
 
-   #include <crossover/mutation_base.hpp>
+   #include <mutation/mutation_base.hpp>
 
 .. doxygenclass:: gapp::mutation::Mutation
    :project: gapp
