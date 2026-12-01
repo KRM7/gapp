@@ -22,5 +22,5 @@ int main()
 
     auto solutions = GA.solve(SinX{}, Bounds{ 0.0, 3.14 });
 
-    std::cout << "The maximum of sin(x) in [0.0, 3.14] is at x = " << solutions[0].chromosome[0];
+    std::cout << "The maximum of sin(x) in [0.0, 3.14] is at x = " << solutions[0].chromosome[0] << '\n';
 }

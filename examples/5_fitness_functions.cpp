@@ -23,7 +23,7 @@ public:
     {
         const double f1 = -x[0] * x[0];
         const double f2 = (std::abs(x[0]) <= 2.0) ? 0.0 : 1.0;
-        
+
         return { f1, f2 };
     }
 };
@@ -53,7 +53,8 @@ int main()
     // multi-objective fitness function
     {
         auto solutions = ga.solve(XSquareMulti{}, Bounds{ -100.0, 100.0 });
-        std::cout << "The minimum of x^2 in [-100.0, 100.0] is at x = " << solutions[0].chromosome[0] << "\n";
+        std::cout << "The pareto optimal solutions of the multi-objective problem are at:\n";
+        for (const auto& sol : solutions) std::cout << "  x = " << sol.chromosome[0] << "\n";
     }
 
     // dynamic fitness function
