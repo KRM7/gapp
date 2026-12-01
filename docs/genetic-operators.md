@@ -19,7 +19,7 @@ algorithms. The 2 main operators are the crossover and mutation, but the library
 also allows for specifying a repair function.
 
 The selection method is considered to be a part of the *algorithms* in the library,
-so they are not discussed here. See [algorithms.md](algorithms.md) for more details
+so it is not discussed here. See [algorithms.md](algorithms.md) for more details
 about the selection methods.
 
 The library contains implementations of several crossover and mutation methods
@@ -128,7 +128,7 @@ crossovers in order to promote diversity in the population. This helps the GA
 with exploring more of the search space and avoiding convergence to local
 optima.
 
-The mutation operator used by the GAs can be chosen similar to the crossover
+The mutation operator used by the GAs can be chosen similarly to the crossover
 operators, either in the constructor of the GA or by using the `mutation_method`
 method:
 
@@ -142,7 +142,7 @@ probability parameter, but how this probability is interpreted depends
 on the specific mutation operator. It may either be interpreted on a
 per-gene or on a per-solution basis.
 
-The mutation probability can be set similar to the crossover probability,
+The mutation probability can be set similarly to the crossover probability,
 in the constructor of the mutation operator, or by using the `mutation_rate`
 method:
 
@@ -160,10 +160,6 @@ RCGA GA;
 GA.mutation_method(mutation::real::NonUniform{});
 GA.mutation_method().mutation_rate(0.1);
 ```
-
-Note that just like for the crossovers, the mutation rate is associated with the
-mutation operator, not the GA itself, which means that it will be changed along
-with the mutation operator when that is changed.
 
 Note that just like in the case of the crossover operators, the parameters of
 the mutation operators, such as the mutation probability, are associated with
@@ -211,8 +207,8 @@ ga.mutation_method().mutation_rate<RealGene>(0.8);
 ## Repair
 
 The repair function is an additional operator that will be applied to each
-solution after the mutations. Using a repair function is optional, and they
-are not used in the GAs by default.
+solution after the mutations. Using a repair function is optional, and none
+is used in the GAs by default.
 
 The repair function can be specified as some callable object using the `repair_function`
 method of the GAs:
@@ -238,7 +234,7 @@ GA.repair_function(nullptr);
 ## Custom genetic operators
 
 In addition to the operators already implemented in the library,
-user defined crossover and mutation operators can also be used in the GAs.
+user-defined crossover and mutation operators can also be used in the GAs.
 
 The simplest way to do this is to use a lambda function (or some other callable):
 

@@ -33,7 +33,7 @@ using ConstraintsFunction = std::function<CVVector(const GaInfo&, const Candidat
 The returned vector should consist of a constraint violation value for each of
 the constraints associated with the optimization problem. These values specify
 the degree of violation for the constraints. Higher values mean greater degrees
-of constraint violation, while 0 or lower values mean that the solution does not
+of constraint violation, while values of 0 or lower mean that the solution does not
 violate that particular constraint.
 
 ```cpp
@@ -51,10 +51,10 @@ violation values are available in the fitness function and also in other parts
 of the genetic algorithms.
 
 This means that the constraint violation values can be considered during the
-fitness calculation, the selection process, in the repair function call, or any
+fitness calculation, the selection process, the repair function call, or any
 other part of the algorithms. The only exception is the mutation operator.
 
-The constraint function will be evaluated concurrently for multiple candidate
+The constraints function will be evaluated concurrently for multiple candidate
 solutions of the population, so its implementation should be thread-safe.
 
 
@@ -73,7 +73,7 @@ necessary, since it's already part of the fitness function definition. The
 problem is then solved as an unconstrained multi-objective optimization
 problem.
 
-### Penalty based methods
+### Penalty-based methods
 
 Another method is to consider the constraint violation values in the fitness
 function implementation, and penalize the fitness values of the solutions which
@@ -125,8 +125,8 @@ public:
 ```
 
 It is also possible to specify a repair function that attempts to modify
-solutions that violate a constraint so that it does not do so, or at
-least in a way that its degree of violation will be smaller:
+the solutions that violate a constraint so that they no longer violate it,
+or at least so that their degree of violation becomes smaller:
 
 ```cpp
 ga.repair_function([](const GaInfo& ga, Candidate<RealGene>& sol)
@@ -141,7 +141,7 @@ ga.repair_function([](const GaInfo& ga, Candidate<RealGene>& sol)
 ```
 
 These approaches can also be combined with each other, and also with the fitness
-penalty based approaches.
+penalty-based approaches.
 
 
 ## Example

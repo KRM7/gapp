@@ -63,7 +63,7 @@ The length of the chromosomes is another parameter that has to be
 specified for the fitness function. Generally, the chromosome length
 is going to be equal to the number of variables in the problem, but
 depending on the encoding used, this will not always be true.  
-For example, if the fitness function uses binary-encoding, a
+For example, if the fitness function uses binary encoding, a
 single variable will most likely be represented by multiple binary
 genes instead of just a single one. 
 
@@ -71,7 +71,7 @@ The chromosome length will also determine the base class that
 should be used for defining the fitness function. `FitnessFunctionBase`
 can be used for every problem, and the chromosome length is specified
 in its constructor. `FitnessFunction` can only be used if the chromosome
-length is known at compile-time, and the chromosome length is specified
+length is known at compile time, and the chromosome length is specified
 as a template parameter of the class in addition to the gene type.
 
 For mixed gene types, there are multiple chromosomes associated
@@ -91,7 +91,7 @@ class FitnessFunction;
 The number of objectives is another important property of the
 fitness functions, but it doesn't have to be specified explicitly
 in the definition of the fitness function. Instead, it will be
-deduced from the legth of the fitness vectors returned by it.
+deduced from the length of the fitness vectors returned by it.
 Note that the fitness function always returns a fitness vector,
 even for single-objective problems. In the single-objective case
 the length of the fitness vectors will simply be 1.
@@ -117,9 +117,9 @@ always have to be implemented for maximization. When trying to find
 the minimum of some function, the problem can easily be transformed
 into a maximization problem by multiplying the function by -1. This
 multiplication is not an issue as all parts of the GAs are implemented
-in a way so that they can handle negative fitness values. This includes
-operators which might not usually support negative values, such as the
-roulette selection operator.
+so that they can handle negative fitness values. This includes operators
+which might not usually support negative values, such as the roulette
+selection operator.
 
 ### Example
 
@@ -163,9 +163,9 @@ function can be set in its constructor, with the default type being `Static`.
 
 For fitness functions where this default behaviour would be incorrect, the
 value of the `type` parameter in the constructor of the fitness function
-should to be set to `Dynamic`. This will disable any kind of caching that
+should be set to `Dynamic`. This will disable any kind of caching that
 might normally be used in the GAs, and cause the solutions to be evaluated
-using the fitness function every time it's needed.
+using the fitness function every time their fitness is needed.
 
 #### Example
 
@@ -249,7 +249,7 @@ on the selection method used, but all selection methods implemented
 as part of the library are able to handle negative values without
 any issues.
 
-Check the documentations of the selection methods and the algorithms
+Check the documentation of the selection methods and the algorithms
 for information on what fitness values they support. The default methods
 used support both negative and infinite values.
 

@@ -17,7 +17,7 @@ By default, when you run the GA, the `solve()` function returns a set
 of pareto optimal solutions, but you won't have any additional information
 about how the population evolved over the run.
 
-In order to get more insight about a run, you can specify a number of metrics
+In order to get more insight into a run, you can specify a number of metrics
 that will be tracked throughout the run. Each metric tracks a particular attribute
 of the population, with the value of the metric being recorded in each generation.
 
@@ -52,7 +52,7 @@ std::cout << fmin[3][0];
 There are a number of metrics implemented by the library in the
 `gapp::metrics` namespace, see:
 
-  - `<metrics/fitness_metrics.hpp>` for fitness related metrics
+  - `<metrics/fitness_metrics.hpp>` for fitness-related metrics
   - `<metrics/distribution_metrics.hpp>` for metrics tracking
     the distribution of the population in the objective space
   - `<metrics/misc_metrics.hpp>` for other types of metrics
@@ -65,8 +65,8 @@ are intended to be used for multi-objective optimization problems.
 
 If you want to track something that doesn't have a metric already implemented 
 for it, it's possible to implement your own metrics. Metrics must be derived
-from the `metrics::Monitor` class, and implement the `initialize`, and `update`
-methods:
+from the `metrics::Monitor` class, and implement the `update` method
+(and optionally the `initialize` method):
 
 ```cpp
 // The second type parameter of Monitor is the type used to store the
@@ -91,7 +91,7 @@ class MyMetric : public metrics::Monitor<MyMetric, std::vector<double>>
 These custom metrics can be used the same way as any other metric already
 implemented in the library.
 
-## Encoding dependent metrics
+## Encoding-dependent metrics
 
 The base class used for the metrics, as well as all of its methods, is
 independent of the encoding/gene type used for the GAs. This means that

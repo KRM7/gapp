@@ -13,11 +13,10 @@
 
 # Stop conditions
 
-The stop condition of the GAs determine when the run will end. By default,
-a run will only stop when reaching the maximum number of generations specified
-in the `solve()` method, or in the case where no maximum was specified there,
-it will either be the number of generations set using `max_gen()`, or the default
-value:
+The stop condition of the GAs determines when the run will end. By default,
+a run will only stop when it reaches the maximum number of generations. This is
+the value specified in the `solve()` method, or if no maximum was specified there,
+either the number of generations set using `max_gen()` or the default value:
 
 ```cpp
 PermutationGA GA;
@@ -75,7 +74,7 @@ GA.stop_condition(stopping::NoEarlyStop{});
 
 Early-stop conditions can be combined to create more complex stop conditions
 using `operator&&`, `operator||`, and `operator!`. This allows for specifying more complex
-stopping criterion without having to write your own custom stop conditions:
+stopping criteria without having to write your own custom stop conditions:
 
 ```cpp
 GA.stop_condition(stopping::FitnessMeanStall{ 5 } && stopping::FitnessBestStall{ 5 });

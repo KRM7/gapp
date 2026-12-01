@@ -17,12 +17,12 @@ The *algorithms* in the library refer to a part of the GAs, which are used
 to define different genetic algorithm variants. They consist of a selection and
 a population replacement strategy, which define the overall evolution process in
 combination with the genetic operators. For some algorithms, the selection and
-replacement methods may be specified independently of eachother, while other
+replacement methods may be specified independently of each other, while other
 algorithms might not allow for this and simply use the methods defined as part
 of that algorithm.
 
 The algorithms implemented by the library generally belong to 2 categories:
-single-, and multi-objective algorithms. These can only be used for single-
+single- and multi-objective algorithms. These can only be used for single-
 and multi-objective optimization problems respectively. It is also possible
 to implement more general algorithms that work for any type of problem, but
 the library currently doesn't include such an algorithm.
@@ -79,7 +79,7 @@ ga.solve(f); // uses the default algorithm
 The `SingleObjective` algorithm is not a concrete algorithm implementation
 like the NSGA-II and NSGA-III algorithms are. It is simply a wrapper that
 combines a selection and a population replacement method, which can be
-specified independently of eachother.
+specified independently of each other.
 
 The library implements several selection and population replacement methods
 that can be used. These are defined in the `gapp::selection` and `gapp::replacement`
@@ -90,7 +90,7 @@ BinaryGA ga;
 ga.algorithm(algorithm::SingleObjective{}); // use the default selection and replacement methods
 ga.solve(f);
 
-// use tournament selection, and elitism for the population replacement methods
+// use tournament selection, and elitism as the population replacement method
 ga.algorithm(algorithm::SingleObjective{ selection::Tournament{}, replacement::Elitism{ 5 } });
 ga.solve(f);
 ```
@@ -100,7 +100,7 @@ ga.solve(f);
 In addition to the algorithms provided by the library, it is also possible to
 use user-defined algorithms in the GAs. These must be implemented as a class
 derived from `algorithm::Algorithm`. The class technically only has to implement
-the `selectImpl` and `nextPopulationImpl` methods, but more complex, and efficient
+the `selectImpl` and `nextPopulationImpl` methods, but more complex and efficient
 algorithm implementations will want to implement several additional methods.
 
 ```cpp
@@ -113,7 +113,7 @@ public:
 
 ## Custom selection and replacement methods (single-objective)
 
-For the `SingleObjective` algorithms, it is possible to define additional selection
+For the `SingleObjective` algorithm, it is possible to define additional selection
 and replacement methods separately without having to define a completely new
 algorithm.
 
@@ -134,8 +134,8 @@ algorithm.selection_method([](const GaInfo& context, const PopulationView& pop)
 ```
 
 More complex operators can be implemented as classes derived from `selection::Selection`
-and `replacement::Replacement` respectively. The implementation of the simple
-tournament selection shown above could also be implemented this way:
+and `replacement::Replacement` respectively. The simple tournament selection
+shown above could also be implemented this way:
 
 ```cpp
 class MyTournamentSelection : public selection::Selection

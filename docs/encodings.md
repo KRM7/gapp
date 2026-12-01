@@ -19,7 +19,7 @@ problems and their solutions. Each of the GA classes is for a particular
 encoding type, and it can only be used for objective functions using the
 same encoding type.
 
-The below table lists each of the GA classes in the library, the encoding
+The table below lists each of the GA classes in the library, the encoding
 (or gene) type used by them, and the problem (or fitness function) type
 they can be used for:
 
@@ -53,7 +53,7 @@ BinaryGA{}.solve(problems::Sphere{ 10 });
 
 ## Solution representation
 
-The way the candidate solutions to a problem are going be encoded in the GA is
+The way the candidate solutions to a problem are going to be encoded in the GA is
 determined by the gene type. For the simple encodings, the representation of
 the solutions will include a single chromosome of the given gene type, which
 is effectively a vector of genes.
@@ -81,12 +81,12 @@ using Population = std::vector<Candidate<GeneType>>;
 
 ### Mixed encodings
 
-The mixed encoded GA class `MixedGA` does not implement a particular
+The mixed-encoded GA class `MixedGA` does not implement a particular
 encoding type, but rather a combination of the other simple encoding
 types. Both the `MixedGA` class and the `MixedGene` gene type have an
 arbitrary number of template parameters, which specify the component
-genes of the mixed encoding. These parameters must be one of the simple
-encoding types.
+genes of the mixed encoding. Each of these parameters must be one of
+the simple encoding types.
 
 For example, in a GA that uses a mixed encoding of binary and real gene
 types, the GA and gene type used would be `MixedGA<BinaryGene, RealGene>`
@@ -112,8 +112,8 @@ The length of the chromosomes is specified as part of the fitness function.
 Normally, this will be a constant value, meaning that all the solutions
 will have the same chromosome length throughout a run. However, using a
 constant chromosome length is not a requirement as long as all parts of the
-GA can handle variable lengths. The parts which must be able to do this are
-the:
+GA can handle variable lengths. The parts that must be able to do this are
+the following:
 
  - fitness function
  - constraints function (if used)
@@ -173,11 +173,11 @@ namespace gapp
         //  static Chromosome<MyGeneType> randomChromosome(size_t chrom_len, BoundsView<MyGeneType> bounds);
     };
 
-}; // namespace gapp
+} // namespace gapp
 ```
 
 Specializing the `is_bounded_gene<T>` struct is only needed if the
-gene type used should have it's lower and upper bounds specified for
+gene type used should have its lower and upper bounds specified for
 each gene in the `solve` method. The value should be `true` in this case,
 and `false` otherwise (which is the default value used in the primary
 template).
@@ -196,7 +196,7 @@ namespace gapp
 } // namespace gapp
 ```
 
-Note that both the `GaTraits`, and the `is_bounded_gene` template
+Note that both the `GaTraits` and the `is_bounded_gene` template
 specializations must be defined in the `gapp` namespace, and before
 the actual derived GA class is defined.
 

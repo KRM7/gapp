@@ -148,7 +148,7 @@ instead of manually downloading and installing the library:
 ```cmake
 project("example_project")
 
-Include(FetchContent)
+include(FetchContent)
 
 FetchContent_Declare(
     gapp
@@ -162,7 +162,7 @@ target_link_libraries(example_project PRIVATE gapp::gapp)
 ```
 
 Note that if you use FetchContent instead of installing the library, the include paths of the library's
-headers will be slightly different, ie. you will need to do `#include <gapp.hpp>` instead of the usual
+headers will be slightly different, i.e., you will need to use `#include <gapp.hpp>` instead of the usual
 `#include <gapp/gapp.hpp>`.
 
 ## CMake project options
@@ -176,17 +176,17 @@ headers will be slightly different, ie. you will need to do `#include <gapp.hpp>
 
 - `BUILD_SHARED_LIBS` - When this option is `ON`, the library will be built as a shared library instead
     of a static one. Note that you have to choose between the static and shared versions of the library
-    when installing it, you can't install both. The default value is `OFF`.
+    when installing it; you can't install both. The default value is `OFF`.
 
-- `BUILD_TESTING` - When this option and the `GAPP_BUILD_TESTS` options are both `ON`, the tests will
+- `BUILD_TESTING` - When this option and the `GAPP_BUILD_TESTS` option are both `ON`, the tests will
     also be built along with the library. The default value is `ON`.
 
-- `GAPP_BUILD_TESTS` - When this option and the `BUILD_TESTING` options are both `ON`, the tests will
+- `GAPP_BUILD_TESTS` - When this option and the `BUILD_TESTING` option are both `ON`, the tests will
     also be built along with the library. This option can be used to control when the tests are built
     when using the library as a subproject, without having to change the value of `BUILD_TESTING`.
     The default value is `ON`.
 
-- `GAPP_BUILD_BENCHMARKS` - When this options and the `BUILD_TESTING` options are both `ON`, the
+- `GAPP_BUILD_BENCHMARKS` - When this option and the `BUILD_TESTING` option are both `ON`, the
     benchmarks will also be built. The default value is `OFF`.
 
 - `GAPP_BUILD_EXAMPLES` - When this option is `ON`, the usage examples in the examples folder will
@@ -206,7 +206,7 @@ headers will be slightly different, ie. you will need to do `#include <gapp.hpp>
 
 - `GAPP_DISABLE_ASSERTS` - When this option is `ON`, all assertions in the library will be disabled,
     even when `NDEBUG` is not defined. Defining `NDEBUG` disables assertions in the library regardless
-    the value of this option. The default value is `OFF`.
+    of the value of this option. The default value is `OFF`.
 
 - `GAPP_DISABLE_EXCEPTIONS` - When this option is `ON`, the library will be built with exception
     support disabled. The default value is `OFF`.

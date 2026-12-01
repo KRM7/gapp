@@ -66,7 +66,7 @@ will represent a single variable of the problem.
 
 > [!NOTE]
 > If we were using a different encoding method, the number of variables and the chromosome
-> length may not be the same. For example, in the binary-encoded GA, each variable would be
+> length might not be the same. For example, in the binary-encoded GA, each variable would be
 > represented by multiple binary genes, making the chromosome length equal to the number
 > of variables multiplied by the number of bits representing a single variable.
 
@@ -88,7 +88,7 @@ class SinX : public FitnessFunction<RealGene, /* chrom_length = */ 1>
     FitnessVector invoke(const Candidate<RealGene>& x) const override
     {
         // The number of objectives will be deduced from the size of the fitness vector returned
-        // from this function, there is no need to explicitly specify it anywhere
+        // from this function; there is no need to explicitly specify it anywhere
         return { -std::sin(x[0]) };
     }
 };
@@ -106,7 +106,7 @@ encoding types:
 * PermutationGA (for combinatorial problems)
 * MixedGA (multiple encoding types)
 
-Since the fitness function we defined uses real-encoding, we need to use the RCGA class.
+Since the fitness function we defined uses real encoding, we need to use the RCGA class.
 
 The GA classes have a large number of parameters, but these parameters all have defaults
 which should be sufficient for this simple problem, so we will only specify the size of the
@@ -154,7 +154,7 @@ The minimal value of sin(x) in [-3.14, 0.0] is f(x) = -1
 ## Customizing the genetic algorithms
 
 In a lot of cases, running the GAs with the default parameters might not be
-enough. You can customize every part of the GAs, we will look at some examples here.
+enough. You can customize every part of the GAs; we will look at some examples here.
 
 The single-objective algorithms are made up of a selection and a population-replacement
 strategy. These are independent of each other, and the methods used for them can be
@@ -211,7 +211,7 @@ The minimal value of sin(x) in [-3.14, 0.0] is f(x) = -1
 ```
 
 We can see that for this simple problem, the solution found hasn't changed significantly
-by using different settings, but the run did stop earlier because to the early-stop condition set.
+by using different settings, but the run did stop earlier because of the early-stop condition.
 
 
 ## Tracking the evolution process
@@ -230,7 +230,7 @@ These metrics can then be accessed after the run:
 ```cpp
 auto fmean = GA.get_metric<metrics::FitnessMean>();
 auto fmax = GA.get_metric<metrics::FitnessMax>();
-// fmean[0][0] := The mean value of the first fitness function in the first generation.
+// fmean[0][0] := The mean fitness value of the first objective in the first generation.
 ```
 
 The fitness metrics are returned as a matrix, each row representing a generation,

@@ -17,10 +17,10 @@
 
 There are multiple places during the runs of the genetic algorithms
 where floating-point numbers are compared. First, the fitness vectors
-of the solutions need to be compared with eachother to determine which solutions
+of the solutions need to be compared with each other to determine which solutions
 are better. Additionally, when the GA uses real-encoding, the chromosomes
-are also encoded as vectors of floating point numbers, so comparing the
-candidate solutions will also involve comparing floating point numbers in this
+are also encoded as vectors of floating-point numbers, so comparing the
+candidate solutions will also involve comparing floating-point numbers in this
 case.
 
 These comparisons are not done as exact comparisons, but instead use
@@ -68,9 +68,9 @@ this engine in the `rng` namespace, so this generator doesn't
 have to be used directly.
 
 The global generator is seeded using a constant value determined
-by the value of the `GAPP_SEED` macro. The value of this
-can be changed by defining this macro on the command line
-while building and using the library.
+by the value of the `GAPP_SEED` macro. This value can be changed
+by defining the macro on the command line while building and using
+the library.
 
 Alternatively, the PRNG can also be reseeded using its `seed` method.
 
@@ -82,9 +82,9 @@ The methods of the PRNG and all of the random generation
 utilities are thread-safe, and can be used freely by the user
 if needed, for example in the implementation of custom
 genetic operators. The only exception to this is the `seed()` method
-of the prng, which is not thread safe and shouldn't be called
+of the PRNG, which is not thread-safe and shouldn't be called
 concurrently with the random number generation methods. In practice,
-this means that `seed()` sholdn't be called while a GA is running.
+this means that `seed()` shouldn't be called while a GA is running.
 
 
 ## Execution
@@ -127,8 +127,8 @@ assert(solutions1 == solutions2);
 ```
 
 As long as the PRNG is seeded with the same value before each run, the results from the
-runs will be the same. This is true true regardless of the number of threads used, it is
-not needed to use single-threaded execution for it. However, the number of threads used
+runs will be the same. This is true regardless of the number of threads used;
+single-threaded execution is not needed for it. However, the number of threads used
 must be the same for each of the runs, otherwise the results will likely be different.
 
 Changing the number of execution threads will also cause the random number generators to
