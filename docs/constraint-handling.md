@@ -41,7 +41,7 @@ violate that particular constraint.
 // greater than 0
 ga.constraints_function([](const GaInfo&, const Candidate<RealGene>& sol)
 {
-    return { -std::accumulate(sol.begin(), sol.end(), 0.0) };
+    return CVVector{ -std::accumulate(sol.begin(), sol.end(), 0.0) };
 });
 ```
 
@@ -110,12 +110,15 @@ class ConstrainedTournamentSelection : public selection::Selection
 public:
     size_t selectImpl(const GaInfo& context, const PopulationView& pop) const override
     {
-        const size_t idx1 = rng::randomIdx(pop);
-        const size_t idx2 = rng::randomIdx(pop);
+        const size_t idx1 = rng::randomIndex(pop);
+        const size_t idx2 = rng::randomIndex(pop);
 
         if (pop[idx1].has_constraint_violation() && !pop[idx2].has_constraint_violation())
-            return pop[idx1];
-        
+            return idx2;
+
+        if (!pop[idx1].has_constraint_violation() && pop[idx2].has_constraint_violation())
+            return idx1;
+
         return (pop[idx1].fitness[0] >= pop[idx2].fitness[0]) ? idx1 : idx2;
     }
 };

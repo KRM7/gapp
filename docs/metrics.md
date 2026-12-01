@@ -30,7 +30,7 @@ of this function:
 ```cpp
 // Track the minimum and maximum of the population's fitness values in each
 // generation, for each objective
-GA.track(metrics::FitnessMin{}, metrics::FitnessMax{})
+GA.track(metrics::FitnessMin{}, metrics::FitnessMax{});
 // Run the GA
 GA.solve(...);
 ```

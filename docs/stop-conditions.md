@@ -103,7 +103,7 @@ The class should be derived from `stopping::StopCondition`, and implement the
 `stop_condition`, and optionally, the `initialize` method:
 
 ```cpp
-class MyStopCondition : public stopping::StopCondition
+struct MyStopCondition : public stopping::StopCondition
 {
     // Check if the stopping criterion is met.
     // Called once in every generation.

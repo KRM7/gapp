@@ -43,11 +43,11 @@ All of the GA classes are defined in the `gapp` namespace.
 PermutationGA{}.solve(problems::TSP52{});
 
 // The fitness function uses real-encoding, so we use RCGA
-RCGA{}.solve(problems::Sphere{}, Bounds{ -10.0, 10.0 });
+RCGA{}.solve(problems::Sphere{ 10 }, Bounds{ -10.0, 10.0 });
 
 // The fitness function uses binary-encoding, so we use the
 // BinaryGA class
-BinaryGA{}.solve(problems::Sphere{});
+BinaryGA{}.solve(problems::Sphere{ 10 });
 ```
 
 

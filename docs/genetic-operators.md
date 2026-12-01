@@ -259,7 +259,7 @@ ga.mutation_method([](const GaInfo& ga, const Candidate<RealGene>& sol, Chromoso
 {
     for (RealGene& gene : chrom)
     {
-        if (rng::randomReal() < ga.mutation_rate())
+        if (rng::randomReal() < ga.mutation_method<RealGene>()->mutation_rate())
         {
             // modify the gene ...
         }

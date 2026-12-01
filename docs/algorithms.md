@@ -126,8 +126,8 @@ algorithm::SingleObjective algorithm;
 
 algorithm.selection_method([](const GaInfo& context, const PopulationView& pop)
 {
-    const size_t idx1 = rng::randomIdx(pop);
-    const size_t idx2 = rng::randomIdx(pop);
+    const size_t idx1 = rng::randomIndex(pop);
+    const size_t idx2 = rng::randomIndex(pop);
 
     return (pop[idx1].fitness[0] >= pop[idx2].fitness[0]) ? idx1 : idx2;
 });
@@ -143,8 +143,8 @@ class MyTournamentSelection : public selection::Selection
 public:
     size_t selectImpl(const GaInfo& context, const PopulationView& pop) const override
     {
-        const size_t idx1 = rng::randomIdx(pop);
-        const size_t idx2 = rng::randomIdx(pop);
+        const size_t idx1 = rng::randomIndex(pop);
+        const size_t idx2 = rng::randomIndex(pop);
         
         return (pop[idx1].fitness[0] >= pop[idx2].fitness[0]) ? idx1 : idx2;
     }
