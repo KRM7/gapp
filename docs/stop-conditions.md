@@ -57,7 +57,7 @@ the GAs:
 ```cpp
 BinaryGA GA;
 // Stop the run once the average fitness values of the population
-// haven't improved significantly for 5 generations
+// haven't improved significantly for more than 5 generations
 GA.stop_condition(stopping::FitnessMeanStall{ 5 });
 GA.solve(f);
 ```

@@ -215,7 +215,7 @@ namespace gapp
     * Set the number of threads that will be used by the library to run the genetic algorithms.
     *
     * The value should be between 1 and the number of hardware threads. The default number of threads
-    * used will be the value returned by std::thread::hardware_concurrency.
+    * used will be half of the value returned by std::thread::hardware_concurrency.
     *
     * @note This function is not thread-safe and shouldn't be called while a genetic algorithm
     *   is running.

@@ -113,8 +113,6 @@ namespace gapp
     * The base class used for the representation of candidate solutions in all of the GAs.
     * This class contains the parts of the candidates that are independent of the encoding type.
     * The derived Candidate class contains the encoding dependent parts in addition to these.
-    *
-    * @tparam T The gene type used in the candidate's chromosome.
     */
     struct CandidateInfo
     {
