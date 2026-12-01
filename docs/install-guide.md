@@ -14,9 +14,10 @@ You will need a C++20 compiler and CMake to build and use the library.
 There are no additional required dependencies, but [Catch2](https://github.com/catchorg/Catch2)
 is needed to build the tests.
 
-The full list of requirements are:
+The full list of requirements is:
 
-- C++20 compiler (gcc 11, clang 15, msvc 14.30, apple-clang 19 or later)
+- C++20 compiler (gcc 11, clang 15, msvc 14.30 or later)
+- C++20 standard library (libstdc++11, libc++19, msvc STL 14.30 or later)
 - CMake 3.21 or later
 - Catch2 3.3 or later (optional, only needed for the tests)
 
@@ -25,7 +26,7 @@ each of these platforms are:
 
 - gcc and clang on Linux
 - msvc and clang-cl on Windows
-- gcc and apple-clang on macOS
+- gcc and clang on macOS
 
 As the only requirement for using the library is a compiler with C++20 support, other
 platforms and compilers could also work, but only the ones listed above are tested.
@@ -76,7 +77,7 @@ cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_PREFIX=/
 If you do this, you will also need to specify this path later on when using `find_package`:
 
 ```cmake
-find_package(gapp REQUIRED PATH /some/install/path)
+find_package(gapp REQUIRED PATHS /some/install/path)
 ```
 
 ### Configurations
@@ -192,7 +193,7 @@ headers will be slightly different, ie. you will need to do `#include <gapp.hpp>
     also be built. The default value is `OFF`.
 
 - `GAPP_USE_WERROR` - When this option is `ON`, all warnings will be treated as errors during the
-    build. The default value is `ON`.
+    build. The default value is `OFF`.
 
 - `GAPP_USE_LTO` - When this option is `ON`, the library will be built using link-time optimizations
     in the optimized configurations (Release and RelWithDebInfo). This option has no effect on Debug
